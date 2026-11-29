@@ -1,0 +1,38 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {
+        "show_discovery_media": true
+      }
+    },
+    "shipping_progress": {
+      "type": "free-shipping-progress",
+      "settings": {
+        "enabled": false
+      }
+    },
+    "recommendations": {
+      "type": "cart-upsell",
+      "settings": {
+        "heading": "Complete your daily edit.",
+        "products": [],
+        "experience_motion": "none"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "shipping_progress",
+    "recommendations"
+  ]
+}

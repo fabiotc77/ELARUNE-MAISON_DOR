@@ -1,0 +1,212 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "volume_pricing": {
+          "type": "volume_pricing",
+          "settings": {
+            "heading": "Choose a quantity",
+            "subheading": "",
+            "show_discount_labels": true,
+            "tier1_label": "",
+            "tier2_qty": 2,
+            "tier2_label": "",
+            "tier2_discount": 15,
+            "tier2_badge": "",
+            "tier3_qty": 3,
+            "tier3_label": "",
+            "tier3_discount": 30,
+            "tier3_badge": ""
+          }
+        },
+        "buy": {
+          "type": "buy_buttons",
+          "settings": {
+            "dynamic_checkout": true
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "usage": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Description",
+            "content": "<p>Experience the exhilarating freshness of Silver Mountain Water, a clean and contemporary classic from The House of Creed crafted to perfection for the modern minimalist. Inspired by the Swiss Alps, this Eau de Parfum opens with a bright burst of bergamot and blackcurrant, reminiscent of an invigorating breath of mountain air, before unfolding to a heart of tea and a crisp ozonic accord. Meanwhile, base notes of sandalwood and musk are revealed, grounding the fragrance and enveloping the wearer with lasting warmth and sensuality.</p><h2>Head Notes</h2><p>Bergamot, Blackcurrant, Galbanum & Orange</p><h2>Heart Notes</h2><p>Tea & Ozonic Accord</p><h2>Base Notes</h2><p>Musk & Sandalwood<br/></p>"
+          }
+        },
+        "accordion_E9qx7P": {
+          "type": "accordion",
+          "settings": {
+            "heading": "How to use",
+            "content": "<p>Apply Silver Mountain Water to clean, dry skin, focusing on pulse points such as the wrists, neck, inner elbows and behind the ears for optimal diffusion. Use two to four sprays, or as desired, for a balanced and refined sillage.</p>"
+          }
+        },
+        "ingredients": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Ingredients",
+            "content": "<p>Alcool (Alcohol), Parfum (Fragrance), Aqua (Water), Limonene, Linalool, Ethylhexyl Methoxycinnamate, Ethylhexyl Salicylate, Butyl Methoxydibenzoylmethane, Citral, Geraniol, Coumarin, Alpha-Isomethyl Ionone, Citronellol, BHT.<br/><br/><em>The ingredients used in The House of Creed’s products are regularly updated. Before using any product, you are invited to read the list of ingredients on its packaging to ensure it is suitable for your personal use.</em></p>"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "volume_pricing",
+        "buy",
+        "description",
+        "usage",
+        "accordion_E9qx7P",
+        "ingredients"
+      ],
+      "settings": {
+        "sticky_add_to_cart": true,
+        "experience_motion": "fade",
+        "experience_intensity": "expressive",
+        "experience_parallax": false,
+        "experience_width": "full",
+        "experience_spacing": true,
+        "experience_top": 24,
+        "experience_bottom": 24,
+        "experience_sticky_info": true,
+        "experience_gallery": "carousel",
+        "experience_thumbnails": true
+      }
+    },
+    "before_after": {
+      "type": "before-after",
+      "disabled": true,
+      "settings": {
+        "heading": "A closer look.",
+        "context": "",
+        "disclaimer": "",
+        "experience_motion": "inherit",
+        "experience_intensity": "restrained",
+        "experience_parallax": false,
+        "experience_width": "inherit",
+        "experience_spacing": false,
+        "experience_top": 64,
+        "experience_bottom": 64
+      }
+    },
+    "evidence": {
+      "type": "product-evidence",
+      "blocks": {
+        "hydration": {
+          "type": "evidence",
+          "settings": {
+            "value": "",
+            "heading": "Texture",
+            "description": "<p>Share a product detail you can support, such as how the texture feels as you apply it.</p>",
+            "method": "",
+            "source": "",
+            "source_label": ""
+          }
+        },
+        "renewal": {
+          "type": "evidence",
+          "settings": {
+            "value": "",
+            "heading": "Format",
+            "description": "<p>Describe the format and packaging, and the sizes you offer.</p>",
+            "method": "",
+            "source": "",
+            "source_label": ""
+          }
+        },
+        "biocompatible": {
+          "type": "evidence",
+          "settings": {
+            "value": "",
+            "heading": "Routine",
+            "description": "<p>Explain where this product belongs in a morning or evening routine.</p>",
+            "method": "",
+            "source": "",
+            "source_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "hydration",
+        "renewal",
+        "biocompatible"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "The details behind the care.",
+        "context": "",
+        "disclaimer": "",
+        "experience_motion": "inherit",
+        "experience_intensity": "restrained",
+        "experience_parallax": false,
+        "experience_width": "inherit",
+        "experience_spacing": false,
+        "experience_top": 64,
+        "experience_bottom": 64
+      }
+    },
+    "complementary": {
+      "type": "complementary-products",
+      "settings": {
+        "heading": "Complete your ritual.",
+        "introduction": "Pair with complementary chapters for an integrated morning and evening routine.",
+        "source": "recommendations",
+        "products": [],
+        "product_limit": 3,
+        "color_scheme": "",
+        "experience_motion": "inherit",
+        "experience_intensity": "restrained",
+        "experience_parallax": false,
+        "experience_width": "inherit",
+        "experience_spacing": false,
+        "experience_top": 64,
+        "experience_bottom": 64
+      }
+    },
+    "recommendations": {
+      "type": "related-products",
+      "settings": {
+        "heading": "Explore more from the collection",
+        "introduction": "",
+        "source": "discovery",
+        "products": [],
+        "product_limit": 4,
+        "color_scheme": "",
+        "experience_motion": "inherit",
+        "experience_intensity": "restrained",
+        "experience_parallax": false,
+        "experience_width": "inherit",
+        "experience_spacing": false,
+        "experience_top": 64,
+        "experience_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "main",
+    "before_after",
+    "evidence",
+    "complementary",
+    "recommendations"
+  ]
+}

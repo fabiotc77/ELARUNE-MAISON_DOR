@@ -1,0 +1,170 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "current": {
+    "color_hover": "#282422",
+    "color_on_hover": "#FFFFFF",
+    "use_custom_fonts": false,
+    "show_setup_guidance": true,
+    "experience_motion_enabled": true,
+    "experience_motion_style": "rise",
+    "experience_page_transition": false,
+    "experience_card_rollover": true,
+    "experience_card_zoom": true,
+    "experience_quick_view": true,
+    "experience_card_badges": true,
+    "experience_cart_drawer": true,
+    "experience_search_drawer": true,
+    "content_for_index": [],
+    "blocks": {
+      "776302416715791028": {
+        "type": "shopify://apps/bucks/blocks/app-embed/4f0a9b06-9da4-4a49-b378-2de9d23a3af3",
+        "disabled": true,
+        "settings": {}
+      },
+      "1804893150726543839": {
+        "type": "shopify://apps/nova-multi-currency-converter/blocks/app-embed/a5be3c35-cbd0-46a1-ac3a-1ace57a9c1ce",
+        "disabled": false,
+        "settings": {}
+      }
+    },
+    "color_schemes": {
+      "porcelain": {
+        "settings": {
+          "background": "#faf8f5",
+          "background_gradient": "",
+          "text": "#282422",
+          "muted": "#68605b",
+          "accent": "#54232d",
+          "on_accent": "#ffffff",
+          "line": "#d8d1cb"
+        }
+      },
+      "linen": {
+        "settings": {
+          "background": "#f1eae2",
+          "background_gradient": "",
+          "text": "#282422",
+          "muted": "#625953",
+          "accent": "#54232d",
+          "on_accent": "#ffffff",
+          "line": "#d5cac0"
+        }
+      },
+      "rosewood": {
+        "settings": {
+          "background": "#54232d",
+          "background_gradient": "",
+          "text": "#faf4ef",
+          "muted": "#e2cfcb",
+          "accent": "#faf4ef",
+          "on_accent": "#54232d",
+          "line": "#7a4b53"
+        }
+      },
+      "velvet-noir": {
+        "settings": {
+          "background": "#141212",
+          "background_gradient": "",
+          "text": "#f5f2eb",
+          "muted": "#a39b95",
+          "accent": "#c5a880",
+          "on_accent": "#141212",
+          "line": "#3a3431"
+        }
+      },
+      "botanical": {
+        "settings": {
+          "background": "#f4f6f2",
+          "background_gradient": "",
+          "text": "#1a2620",
+          "muted": "#57665c",
+          "accent": "#26543c",
+          "on_accent": "#ffffff",
+          "line": "#cfd7ce"
+        }
+      }
+    }
+  },
+  "presets": {
+    "Elarune": {
+      "color_hover": "#282422",
+      "color_on_hover": "#FFFFFF",
+      "use_custom_fonts": false,
+      "show_setup_guidance": true,
+      "experience_motion_enabled": true,
+      "experience_motion_style": "rise",
+      "experience_page_transition": false,
+      "experience_card_rollover": true,
+      "experience_card_zoom": true,
+      "experience_quick_view": true,
+      "experience_card_badges": true,
+      "experience_cart_drawer": true,
+      "experience_search_drawer": true,
+      "color_schemes": {
+        "porcelain": {
+          "settings": {
+            "background": "#FAF8F5",
+            "background_gradient": "",
+            "text": "#282422",
+            "muted": "#68605B",
+            "accent": "#54232D",
+            "on_accent": "#FFFFFF",
+            "line": "#D8D1CB"
+          }
+        },
+        "linen": {
+          "settings": {
+            "background": "#F1EAE2",
+            "background_gradient": "",
+            "text": "#282422",
+            "muted": "#625953",
+            "accent": "#54232D",
+            "on_accent": "#FFFFFF",
+            "line": "#D5CAC0"
+          }
+        },
+        "rosewood": {
+          "settings": {
+            "background": "#54232D",
+            "background_gradient": "",
+            "text": "#FAF4EF",
+            "muted": "#E2CFCB",
+            "accent": "#FAF4EF",
+            "on_accent": "#54232D",
+            "line": "#7A4B53"
+          }
+        },
+        "velvet-noir": {
+          "settings": {
+            "background": "#141212",
+            "background_gradient": "",
+            "text": "#F5F2EB",
+            "muted": "#A39B95",
+            "accent": "#C5A880",
+            "on_accent": "#141212",
+            "line": "#3A3431"
+          }
+        },
+        "botanical": {
+          "settings": {
+            "background": "#F4F6F2",
+            "background_gradient": "",
+            "text": "#1A2620",
+            "muted": "#57665C",
+            "accent": "#26543C",
+            "on_accent": "#FFFFFF",
+            "line": "#CFD7CE"
+          }
+        }
+      }
+    }
+  }
+}

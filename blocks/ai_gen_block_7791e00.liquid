@@ -1,0 +1,173 @@
+{% doc %}
+  @prompt
+    uma barra estreita de topo para adicionar texto rolante de um lado da página até o outro, texto esse que fica em looping. poderei adicionar, texto, emoji, links, colocar ou não bold no texto, editar cor de fundo da barra e cor do texto
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-marquee-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    overflow: hidden;
+    background: {{ block.settings.background_color }};
+    color: {{ block.settings.text_color }};
+  }
+
+  .ai-marquee__track-{{ ai_gen_id }} {
+    display: flex;
+    width: max-content;
+    animation: ai-marquee-scroll-{{ ai_gen_id }} {{ block.settings.speed }}s linear infinite;
+  }
+
+  .ai-marquee-{{ ai_gen_id }}:hover .ai-marquee__track-{{ ai_gen_id }},
+  .ai-marquee-{{ ai_gen_id }}:focus-within .ai-marquee__track-{{ ai_gen_id }} {
+    animation-play-state: paused;
+  }
+
+  .ai-marquee__group-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: {{ block.settings.gap }}px;
+    padding: 8px {{ block.settings.gap }}px;
+    font-size: {{ block.settings.font_size }}px;
+    line-height: 1.3;
+    {% if block.settings.bold_text %}font-weight: 700;{% else %}font-weight: 400;{% endif %}
+  }
+
+  .ai-marquee__group-{{ ai_gen_id }} > * {
+    margin: 0;
+  }
+
+  .ai-marquee__group-{{ ai_gen_id }} a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .ai-marquee__group-{{ ai_gen_id }} a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @keyframes ai-marquee-scroll-{{ ai_gen_id }} {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ai-marquee__track-{{ ai_gen_id }} {
+      animation: none;
+      width: 100%;
+    }
+
+    .ai-marquee__group-{{ ai_gen_id }}[aria-hidden="true"] {
+      display: none;
+    }
+  }
+{% endstyle %}
+
+<marquee-bar-{{ ai_gen_id }} class="ai-marquee-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-marquee__track-{{ ai_gen_id }}">
+    <div class="ai-marquee__group-{{ ai_gen_id }}">
+      {% if block.settings.message != blank %}{{ block.settings.message }}{% else %}<p>Adicione seu texto para exibir na barra</p>{% endif %}
+    </div>
+    <div class="ai-marquee__group-{{ ai_gen_id }}" aria-hidden="true">
+      {% if block.settings.message != blank %}{{ block.settings.message }}{% else %}<p>Adicione seu texto para exibir na barra</p>{% endif %}
+    </div>
+  </div>
+</marquee-bar-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    const elementName = 'marquee-bar-{{ ai_gen_id }}';
+    if (customElements.get(elementName)) return;
+    customElements.define(elementName, class extends HTMLElement {});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Barra de texto rolante",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "message",
+      "label": "Texto, emoji e links",
+      "default": "<p>✨ Descubra os cuidados essenciais para a sua pele ✨</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "bold_text",
+      "label": "Usar texto em negrito",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "direction_reverse",
+      "label": "Mover da esquerda para a direita",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Fundo",
+      "default": "#54232D"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Texto",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Largura no desktop",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Duração do ciclo",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "s",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Tamanho do texto",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Espaço entre textos",
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "Barra de texto rolante"
+    }
+  ],
+  "tag": null,
+  "class": "marquee-block"
+}
+{% endschema %}

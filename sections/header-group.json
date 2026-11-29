@@ -1,0 +1,91 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "header": {
+      "type": "header",
+      "blocks": {
+        "cleanse": {
+          "type": "promotion",
+          "settings": {
+            "menu_title": "Shop",
+            "heading": "Cleansers",
+            "link": "shopify://collections/all",
+            "product": "",
+            "collection": ""
+          }
+        },
+        "layer": {
+          "type": "promotion",
+          "settings": {
+            "menu_title": "Shop",
+            "heading": "Serums & oils",
+            "link": "shopify://collections/all",
+            "product": "",
+            "collection": ""
+          }
+        },
+        "finish": {
+          "type": "promotion",
+          "settings": {
+            "menu_title": "Shop",
+            "heading": "Moisturizers",
+            "link": "shopify://collections/all",
+            "product": "",
+            "collection": ""
+          }
+        },
+        "ritual": {
+          "type": "promotion",
+          "settings": {
+            "menu_title": "Shop",
+            "heading": "The daily routine",
+            "link": "",
+            "product": "",
+            "collection": ""
+          }
+        },
+        "evening": {
+          "type": "promotion",
+          "settings": {
+            "menu_title": "Shop",
+            "heading": "Night care",
+            "link": "",
+            "product": "",
+            "collection": ""
+          }
+        }
+      },
+      "block_order": [
+        "cleanse",
+        "layer",
+        "finish",
+        "ritual",
+        "evening"
+      ],
+      "settings": {
+        "signature_note": "Beauty, in your own rhythm.",
+        "announcement": "",
+        "logo": "shopify://shop_images/maison-dor_logo.png",
+        "show_signature_logo": false,
+        "customer_account_menu": "",
+        "menu": "main-menu",
+        "experience_header_mode": "smart",
+        "experience_header_overlay": true,
+        "experience_menu_hover": true
+      }
+    }
+  },
+  "order": [
+    "header"
+  ]
+}

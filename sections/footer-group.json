@@ -1,0 +1,58 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "contact_page": "contact",
+        "logo": "shopify://shop_images/logo_ava2.png",
+        "show_signature_logo": false,
+        "text": "Considered care. Everyday rituals. A little time for yourself.",
+        "menu": "footer"
+      }
+    },
+    "campaign": {
+      "type": "campaign-dialog",
+      "settings": {
+        "enabled": false,
+        "home_only": true,
+        "delay": 25,
+        "frequency": "session",
+        "campaign_id": "campaign-1",
+        "eyebrow": "New in",
+        "heading": "Discover what’s new.",
+        "text": "Introduce a new collection, a seasonal edit or a limited offer you are running.",
+        "label": "Shop the collection",
+        "link": "shopify://collections/all",
+        "image_position": 80
+      }
+    },
+    "cookie_consent": {
+      "type": "cookie-consent",
+      "settings": {
+        "enabled": false,
+        "position": "card",
+        "heading": "Your cookie choices",
+        "message": "<p>We use cookies and similar technologies to run this store and, with your consent, for analytics and marketing.</p>",
+        "show_privacy_link": true,
+        "show_preferences": true,
+        "color_scheme": ""
+      }
+    }
+  },
+  "order": [
+    "footer",
+    "campaign",
+    "cookie_consent"
+  ]
+}
