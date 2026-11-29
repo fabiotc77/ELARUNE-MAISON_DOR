@@ -11,6 +11,31 @@
   "type": "header",
   "name": "Header",
   "sections": {
+    "blocks_xfYgrL": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_7791e00_nM44Mm": {
+          "type": "ai_gen_block_7791e00",
+          "settings": {
+            "message": "<p>✨ FREE SHIPPING IN ALL STORE ✨</p>",
+            "bold_text": false,
+            "direction_reverse": false,
+            "background_color": "#54232D",
+            "text_color": "#FFFFFF",
+            "desktop_width_percent": 100,
+            "speed": 30,
+            "font_size": 14,
+            "gap": 60
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_7791e00_nM44Mm"
+      ],
+      "name": "Barra de texto rolante",
+      "settings": {}
+    },
     "header": {
       "type": "header",
       "blocks": {
@@ -86,6 +111,7 @@
     }
   },
   "order": [
+    "blocks_xfYgrL",
     "header"
   ]
 }
