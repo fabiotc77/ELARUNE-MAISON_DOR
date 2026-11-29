@@ -42,6 +42,7 @@
       "blocks": {
         "cleanse": {
           "type": "promotion",
+          "disabled": true,
           "settings": {
             "menu_title": "Shop",
             "heading": "Cleansers",
@@ -52,6 +53,7 @@
         },
         "layer": {
           "type": "promotion",
+          "disabled": true,
           "settings": {
             "menu_title": "Shop",
             "heading": "Serums & oils",
@@ -62,6 +64,7 @@
         },
         "finish": {
           "type": "promotion",
+          "disabled": true,
           "settings": {
             "menu_title": "Shop",
             "heading": "Moisturizers",
@@ -72,6 +75,7 @@
         },
         "ritual": {
           "type": "promotion",
+          "disabled": true,
           "settings": {
             "menu_title": "Shop",
             "heading": "The daily routine",
@@ -82,6 +86,7 @@
         },
         "evening": {
           "type": "promotion",
+          "disabled": true,
           "settings": {
             "menu_title": "Shop",
             "heading": "Night care",
