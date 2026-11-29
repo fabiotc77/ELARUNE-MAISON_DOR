@@ -18,7 +18,18 @@
 {% if shop.customer_accounts_enabled %}{{ 'account-access.css' | asset_url | stylesheet_tag }}{% endif %}
 <premium-header data-hover="{{ section.settings.experience_menu_hover }}" data-mode="{{ section.settings.experience_header_mode | default: 'sticky' }}" data-overlay="{% if request.page_type == 'index' %}{{ section.settings.experience_header_overlay }}{% else %}false{% endif %}"><header class="site-header{% if shop.customer_accounts_enabled %} site-header--accounts{% endif %}">
   <div class="page-width header-inner">
-    {% if section.settings.signature_note != blank %}<div class="header-signature-note"><svg width="34" height="42" viewBox="0 0 34 42" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M17 38V17M17 28C1 27 2 12 3 8c10 0 17 8 14 20ZM17 21C32 20 32 5 31 2c-10 1-17 9-14 19Z"/></svg><span>{{ section.settings.signature_note | escape }}</span></div>{% endif %}
+    {% if section.settings.signature_note != blank %}<div class="header-signature-note"><svg
+  width="24"
+  height="30"
+  viewBox="0 0 24 30"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <path d="M12 2C13.5 10.5 15 13 22 15C15 17 13.5 19.5 12 28C10.5 19.5 9 17 2 15C9 13 10.5 10.5 12 2Z"/>
+</svg><span>{{ section.settings.signature_note | escape }}</span></div>{% endif %}
     <nav class="header-nav" aria-label="{{ 'general.navigation' | t }}">
       {% for link in section.settings.menu.links %}
         {% assign has_promotion = false %}{% for block in section.blocks %}{% if block.settings.menu_title == link.title %}{% assign has_promotion = true %}{% endif %}{% endfor %}
