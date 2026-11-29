@@ -17,11 +17,11 @@
         "ai_gen_block_7791e00_nM44Mm": {
           "type": "ai_gen_block_7791e00",
           "settings": {
-            "message": "<p>✨ FREE SHIPPING IN ALL STORE ✨ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ✨ FREE SHIPPING IN ALL STORE ✨ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</p>",
+            "message": "<p>✨ FREE SHIPPING IN ALL STORE ✨ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</p>",
             "bold_text": true,
             "direction_reverse": false,
-            "background_color": "#54232D",
-            "text_color": "#FFFFFF",
+            "background_color": "#54232d",
+            "text_color": "#ffffff",
             "desktop_width_percent": 100,
             "speed": 20,
             "font_size": 14,
