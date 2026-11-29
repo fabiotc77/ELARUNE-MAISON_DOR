@@ -25,15 +25,38 @@
     animation-play-state: paused;
   }
 
-  .ai-marquee__group-{{ ai_gen_id }} {
+    .ai-marquee__group-{{ ai_gen_id }} {
     display: flex;
     align-items: center;
     flex-shrink: 0;
-    gap: {{ block.settings.gap }}px;
-    padding: 8px {{ block.settings.gap }}px;
+    gap: 0;
+    padding: 8px 0;
     font-size: {{ block.settings.font_size }}px;
     line-height: 1.3;
-    {% if block.settings.bold_text %}font-weight: 700;{% else %}font-weight: 400;{% endif %}
+    {% if block.settings.bold_text %}
+      font-weight: 700;
+    {% else %}
+      font-weight: 400;
+    {% endif %}
+  }
+
+  .ai-marquee__item-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: {{ block.settings.gap }}px;
+    padding-right: {{ block.settings.gap }}px;
+    white-space: nowrap;
+  }
+
+  .ai-marquee__item-{{ ai_gen_id }} > * {
+    margin: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ai-marquee__item-{{ ai_gen_id }}[aria-hidden="true"] {
+      display: none;
+    }
   }
 
   .ai-marquee__group-{{ ai_gen_id }} > * {
@@ -59,6 +82,7 @@
   @media (prefers-reduced-motion: reduce) {
     .ai-marquee__track-{{ ai_gen_id }} {
       animation: none;
+      animation-direction: {% if block.settings.direction_reverse %}reverse{% else %}normal{% endif %};
       width: 100%;
     }
 
@@ -83,7 +107,86 @@
   (function() {
     const elementName = 'marquee-bar-{{ ai_gen_id }}';
     if (customElements.get(elementName)) return;
-    customElements.define(elementName, class extends HTMLElement {});
+
+    customElements.define(elementName, class extends HTMLElement {
+      connectedCallback() {
+        this.track = this.querySelector(
+          '.ai-marquee__track-{{ ai_gen_id }}'
+        );
+
+        const firstGroup = this.track?.firstElementChild;
+        if (!firstGroup) return;
+
+        if (!this.messageHTML) {
+          this.messageHTML = firstGroup.innerHTML;
+        }
+
+        this.updateRepetitions = () => {
+          cancelAnimationFrame(this.frame);
+          this.frame = requestAnimationFrame(() => this.buildMarquee());
+        };
+
+        this.resizeObserver = new ResizeObserver(
+          this.updateRepetitions
+        );
+        this.resizeObserver.observe(this);
+
+        this.updateRepetitions();
+
+        if (document.fonts) {
+          document.fonts.ready.then(() => {
+            if (this.isConnected) this.updateRepetitions();
+          });
+        }
+      }
+
+      buildMarquee() {
+        const availableWidth = this.getBoundingClientRect().width;
+        if (!availableWidth) return;
+
+        const group = document.createElement('div');
+        group.className = 'ai-marquee__group-{{ ai_gen_id }}';
+
+        const item = document.createElement('div');
+        item.className = 'ai-marquee__item-{{ ai_gen_id }}';
+        item.innerHTML = this.messageHTML;
+
+        group.appendChild(item);
+        this.track.replaceChildren(group);
+
+        const itemWidth = item.getBoundingClientRect().width;
+        if (!itemWidth) return;
+
+        const repetitions = Math.max(
+          1,
+          Math.ceil(availableWidth / itemWidth)
+        );
+
+        const makeDecorative = (element) => {
+          element.setAttribute('aria-hidden', 'true');
+          element.setAttribute('inert', '');
+          element.removeAttribute('id');
+          element.querySelectorAll('[id]').forEach((node) => {
+            node.removeAttribute('id');
+          });
+        };
+
+        for (let index = 1; index < repetitions; index++) {
+          const copy = item.cloneNode(true);
+          makeDecorative(copy);
+          group.appendChild(copy);
+        }
+
+        const duplicateGroup = group.cloneNode(true);
+        makeDecorative(duplicateGroup);
+        this.track.appendChild(duplicateGroup);
+      }
+
+      disconnectedCallback() {
+        this.resizeObserver?.disconnect();
+        cancelAnimationFrame(this.frame);
+      }
+    });
   })();
 </script>
 
