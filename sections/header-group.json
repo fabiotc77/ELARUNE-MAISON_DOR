@@ -23,7 +23,7 @@
             "background_color": "#54232d",
             "text_color": "#ffffff",
             "desktop_width_percent": 100,
-            "speed": 30,
+            "speed": 10,
             "font_size": 14,
             "gap": 60
           },
