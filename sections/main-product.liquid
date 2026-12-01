@@ -9,24 +9,77 @@
 {% assign purchase_ready = selected_variant.available %}
 {% if selected_variant.requires_selling_plan and selected_allocation == nil %}{% assign purchase_ready = false %}{% endif %}
 {% assign purchase_price = selected_allocation | default: selected_variant %}
+{% assign maison_trust = section.blocks | where: 'type', 'trust_notes' | first %}
 <section class="page-width section-space product-layout" data-sticky-info="{{ section.settings.experience_sticky_info }}">
   {% render 'product-gallery', product: product, variant: selected_variant, section_id: section.id, gallery_layout: section.settings.experience_gallery, show_thumbnails: section.settings.experience_thumbnails %}
-  <div class="product-info">
+  <div class="product-info product-info--maison" style="--maison-panel-bg:{{ section.settings.maison_panel_bg }};--maison-panel-text:{{ section.settings.maison_panel_text }};--maison-gold:{{ section.settings.maison_gold }};--maison-accent:{{ section.settings.maison_accent }};--maison-radius:{{ section.settings.maison_radius }}px;--maison-padding:{{ section.settings.maison_padding }}px;--maison-border-width:{{ section.settings.maison_border_width }}px;--maison-border-color:{{ section.settings.maison_border_color }};">
     {% for block in section.blocks %}
       <div {{ block.shopify_attributes }}>
         {% case block.type %}
           {% when '@app' %}{% render block %}
           {% when 'vendor' %}<p class="eyebrow">{{ product.vendor | escape }}</p>
-          {% when 'title' %}<h1>{{ product.title | escape }}</h1>
-          {% when 'price' %}{% if selected_variant %}{% render 'price', target: purchase_price, unit_measurement: selected_variant.unit_price_measurement %}{% else %}<p>{{ 'product_options.unavailable_combination' | t }}</p>{% endif %}
-            {% render 'product-purchase-notices', cart: cart, shop: shop, product: product %}
+          {% when 'title' %}<h1 style="font-size:{{ block.settings.title_size }}px!important;color:{{ block.settings.title_color }}!important;font-family:{{ block.settings.title_font }}!important;font-weight:{{ block.settings.title_weight }}!important;font-style:{% if block.settings.title_italic %}italic{% else %}normal{% endif %}!important;text-decoration:{% if block.settings.title_underline %}underline{% else %}none{% endif %}!important;line-height:1.08">{{ product.title | escape }}</h1>
+          {% when 'price' %}
+            <div class="maison-price-row">
+              <div class="maison-price-main" style="font-size:{{ block.settings.price_size }}px;color:{{ block.settings.price_color }};font-family:{{ block.settings.price_font }};font-weight:{{ block.settings.price_weight }};font-style:{% if block.settings.price_italic %}italic{% else %}normal{% endif %};text-decoration:{% if block.settings.price_underline %}underline{% else %}none{% endif %}">
+                {% if selected_variant %}{% render 'price', target: purchase_price, unit_measurement: selected_variant.unit_price_measurement, compare_size: block.settings.compare_size, compare_color: block.settings.compare_color, compare_font: block.settings.compare_font, compare_weight: block.settings.compare_weight, compare_italic: block.settings.compare_italic, compare_strikethrough: block.settings.compare_strikethrough %}{% else %}<p>{{ 'product_options.unavailable_combination' | t }}</p>{% endif %}
+              </div>
+              {% if maison_trust != blank %}
+                <span class="maison-price-separator" aria-hidden="true" style="--trust-separator-width:{{ maison_trust.settings.separator_width | default: 1 }}px;--trust-separator-height:{{ maison_trust.settings.separator_height | default: 70 }}px;--trust-separator-color:{{ maison_trust.settings.separator_color | default: section.settings.maison_gold }}"></span>
+                <div class="maison-price-trust">
+                  {% if maison_trust.settings.show_shipping and maison_trust.settings.shipping_text != blank %}
+                    <span class="maison-trust-item" style="font-size:{{ maison_trust.settings.shipping_font_size | default: maison_trust.settings.trust_font_size }}px;color:{{ maison_trust.settings.shipping_text_color | default: maison_trust.settings.trust_text_color }};font-family:{{ maison_trust.settings.shipping_font | default: maison_trust.settings.trust_font }};font-weight:{{ maison_trust.settings.shipping_weight | default: maison_trust.settings.trust_weight }};font-style:{% if maison_trust.settings.shipping_italic %}italic{% else %}normal{% endif %};text-decoration:{% if maison_trust.settings.shipping_underline %}underline{% else %}none{% endif %}">
+                      {% if maison_trust.settings.shipping_svg != blank %}<span class="maison-trust-icon">{{ maison_trust.settings.shipping_svg }}</span>{% elsif maison_trust.settings.shipping_icon != blank %}<span class="maison-trust-icon">{{ maison_trust.settings.shipping_icon | escape }}</span>{% endif %}
+                      <span class="maison-trust-label">{{ maison_trust.settings.shipping_text | escape }}</span>
+                    </span>
+                  {% endif %}
+                  {% if maison_trust.settings.show_taxes and maison_trust.settings.taxes_text != blank %}
+                    <span class="maison-trust-item" style="font-size:{{ maison_trust.settings.taxes_font_size | default: maison_trust.settings.trust_font_size }}px;color:{{ maison_trust.settings.taxes_text_color | default: maison_trust.settings.trust_text_color }};font-family:{{ maison_trust.settings.taxes_font | default: maison_trust.settings.trust_font }};font-weight:{{ maison_trust.settings.taxes_weight | default: maison_trust.settings.trust_weight }};font-style:{% if maison_trust.settings.taxes_italic %}italic{% else %}normal{% endif %};text-decoration:{% if maison_trust.settings.taxes_underline %}underline{% else %}none{% endif %}">
+                      {% if maison_trust.settings.taxes_svg != blank %}<span class="maison-trust-icon">{{ maison_trust.settings.taxes_svg }}</span>{% elsif maison_trust.settings.taxes_icon != blank %}<span class="maison-trust-icon">{{ maison_trust.settings.taxes_icon | escape }}</span>{% endif %}
+                      <span class="maison-trust-label">{{ maison_trust.settings.taxes_text | escape }}</span>
+                    </span>
+                  {% endif %}
+                  {% if maison_trust.settings.show_payment and maison_trust.settings.payment_text != blank %}
+                    <span class="maison-trust-item" style="font-size:{{ maison_trust.settings.payment_font_size | default: maison_trust.settings.trust_font_size }}px;color:{{ maison_trust.settings.payment_text_color | default: maison_trust.settings.trust_text_color }};font-family:{{ maison_trust.settings.payment_font | default: maison_trust.settings.trust_font }};font-weight:{{ maison_trust.settings.payment_weight | default: maison_trust.settings.trust_weight }};font-style:{% if maison_trust.settings.payment_italic %}italic{% else %}normal{% endif %};text-decoration:{% if maison_trust.settings.payment_underline %}underline{% else %}none{% endif %}">
+                      {% if maison_trust.settings.payment_svg != blank %}<span class="maison-trust-icon">{{ maison_trust.settings.payment_svg }}</span>{% elsif maison_trust.settings.payment_icon != blank %}<span class="maison-trust-icon">{{ maison_trust.settings.payment_icon | escape }}</span>{% endif %}
+                      <span class="maison-trust-label">{{ maison_trust.settings.payment_text | escape }}</span>
+                    </span>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </div>
             {% if selected_allocation %}<p class="muted">{{ selected_allocation.selling_plan.name | escape }}</p>{% endif %}
+          {% when 'short_description' %}
+            {% assign short_description = product.metafields.custom.short_description.value | default: product.metafields.custom.short_description %}
+            {% if short_description != blank %}<div class="maison-short-description">{{ short_description | escape }}</div>{% endif %}
+          {% when 'reviews' %}
+            {% if block.settings.rating > 0 and block.settings.rating_count > 0 %}
+              <div class="maison-rating" style="font-size:{{ block.settings.review_size }}px;color:{{ block.settings.review_color }};font-family:{{ block.settings.review_font }};font-weight:{{ block.settings.review_weight }};font-style:{% if block.settings.review_italic %}italic{% else %}normal{% endif %};text-decoration:{% if block.settings.review_underline %}underline{% else %}none{% endif %}">
+                <span class="maison-rating__stars" style="color:{{ block.settings.stars_color }};font-size:{{ block.settings.stars_size }}px" aria-label="{{ block.settings.rating }} out of 5">★★★★★</span>
+                <strong>{{ block.settings.rating }}</strong> <span>({{ block.settings.rating_count }})</span> <span>{{ block.settings.rating_label | escape }}</span>
+              </div>
+            {% endif %}
+          {% when 'promo_bar' %}
+            <div class="maison-promo-bar" style="background:{{ block.settings.promo_bg }};border:{{ block.settings.promo_border_width }}px solid {{ block.settings.promo_border }}">
+              {% if block.settings.eyebrow != blank %}<span class="maison-promo-bar__eyebrow" style="--promo-eyebrow-size:{{ block.settings.eyebrow_style_size }}px;--promo-eyebrow-color:{{ block.settings.eyebrow_style_color }};--promo-eyebrow-font:{{ block.settings.eyebrow_style_font }};--promo-eyebrow-weight:{{ block.settings.eyebrow_style_weight }};--promo-eyebrow-italic:{% if block.settings.eyebrow_style_italic %}italic{% else %}normal{% endif %};--promo-eyebrow-decoration:{% if block.settings.eyebrow_style_underline %}underline{% else %}none{% endif %};font-size:var(--promo-eyebrow-size)!important;color:var(--promo-eyebrow-color)!important;font-family:var(--promo-eyebrow-font)!important;font-weight:var(--promo-eyebrow-weight)!important;font-style:var(--promo-eyebrow-italic)!important;text-decoration:var(--promo-eyebrow-decoration)!important">{{ block.settings.eyebrow | escape }}</span>{% endif %}
+              {% if block.settings.message != blank %}<strong style="font-size:{{ block.settings.message_style_size }}px!important;color:{{ block.settings.message_style_color }}!important;font-family:{{ block.settings.message_style_font }}!important;font-weight:{{ block.settings.message_style_weight }}!important;font-style:{% if block.settings.message_style_italic %}italic{% else %}normal{% endif %}!important;text-decoration:{% if block.settings.message_style_underline %}underline{% else %}none{% endif %}!important">{{ block.settings.message | escape }}</strong>{% endif %}
+              {% if block.settings.show_countdown and block.settings.countdown_text != blank %}<span class="maison-promo-bar__countdown">{{ block.settings.countdown_text | escape }}</span>{% endif %}
+            </div>
+          {% when 'trust_notes' %}
+            {% comment %}Rendered beside the price block{% endcomment %}
+          {% when 'benefits' %}
+            <div class="maison-benefits" style="--benefit-title-size:{{ block.settings.benefit_title_size }}px;--benefit-title-color:{{ block.settings.benefit_title_color }};--benefit-title-weight:{{ block.settings.benefit_title_weight }};--benefit-title-font:{{ block.settings.benefit_title_font }};--benefit-title-style:{% if block.settings.benefit_title_italic %}italic{% else %}normal{% endif %};--benefit-title-decoration:{% if block.settings.benefit_title_underline %}underline{% else %}none{% endif %};--benefit-text-size:{{ block.settings.benefit_text_size }}px;--benefit-text-color:{{ block.settings.benefit_text_color }};--benefit-text-weight:{{ block.settings.benefit_text_weight }};--benefit-text-font:{{ block.settings.benefit_text_font }};--benefit-text-style:{% if block.settings.benefit_italic %}italic{% else %}normal{% endif %};--benefit-text-decoration:{% if block.settings.benefit_underline %}underline{% else %}none{% endif %}">
+              {% if block.settings.show_first %}<div class="maison-benefit"><span>{{ block.settings.first_icon | escape }}</span><div><strong>{{ block.settings.first_title | escape }}</strong><p>{{ block.settings.first_text | escape }}</p></div></div>{% endif %}
+              {% if block.settings.show_second %}<div class="maison-benefit"><span>{{ block.settings.second_icon | escape }}</span><div><strong>{{ block.settings.second_title | escape }}</strong><p>{{ block.settings.second_text | escape }}</p></div></div>{% endif %}
+            </div>
+          {% when 'divider' %}
+            <div class="maison-divider" style="height:{{ block.settings.thickness }}px;background:{{ block.settings.color }};opacity:{{ block.settings.opacity | divided_by: 100.0 }};margin-block:{{ block.settings.spacing }}px"></div>
           {% when 'inventory' %}
             {%- comment -%}Gift cards are issued, not stocked: batch and inventory language does not apply.{%- endcomment -%}
             {% unless product.gift_card? %}{% render 'product-inventory', product: product, variant: selected_variant, block: block %}{% endunless %}
           {% when 'volume_pricing' %}
             {% unless product.gift_card? %}{% render 'volume-pricing', product: product, variant: selected_variant, block: block, section_id: section.id %}{% endunless %}
-          {% when 'description' %}<div class="rte">{{ product.description }}</div>
+          {% when 'description' %}<div class="rte maison-description" style="--maison-text-size:{{ block.settings.text_size | default: 16 }}px;--maison-text-color:{{ block.settings.text_color | default: section.settings.maison_panel_text }};--maison-text-font:{{ block.settings.text_font | default: 'Arial, sans-serif' }};--maison-text-weight:{{ block.settings.text_weight | default: '400' }};--maison-text-style:{% if block.settings.text_italic %}italic{% else %}normal{% endif %};--maison-text-decoration:{% if block.settings.text_underline %}underline{% else %}none{% endif %};font-size:{{ block.settings.text_size | default: 16 }}px!important;color:{{ block.settings.text_color | default: section.settings.maison_panel_text }}!important;font-family:{{ block.settings.text_font | default: "Arial, sans-serif" }}!important;font-weight:{{ block.settings.text_weight | default: "400" }}!important;font-style:{% if block.settings.text_italic %}italic{% else %}normal{% endif %}!important;text-decoration:{% if block.settings.text_underline %}underline{% else %}none{% endif %}!important;line-height:1.65">{{ product.description }}</div>
           {% when 'pickup_availability' %}{% render 'pickup-availability', product: product, variant: selected_variant %}
           {% when 'buy_buttons' %}
             {% render 'product-options', product: product, variant: selected_variant, allocation: selected_allocation, section_id: section.id %}
@@ -47,7 +100,7 @@
             {% if section.settings.sticky_add_to_cart %}
               {% render 'sticky-product', product: product, variant: selected_variant, section_id: section.id, product_form_id: product_form_id, allocation: selected_allocation, purchase_ready: purchase_ready %}
             {% endif %}
-          {% when 'accordion' %}{% if block.settings.content != blank %}<details class="product-accordion"><summary data-control="disclosure">{{ block.settings.heading | escape }}</summary><div class="rte">{{ block.settings.content }}</div></details>{% endif %}
+          {% when 'accordion' %}{% if block.settings.content != blank %}<details class="product-accordion"><summary data-control="disclosure" style="font-size:{{ block.settings.heading_size | default: 16 }}px!important;color:{{ block.settings.heading_color | default: section.settings.maison_panel_text }}!important;font-family:{{ block.settings.heading_font | default: "Arial, sans-serif" }}!important;font-weight:{{ block.settings.heading_weight | default: "600" }}!important;font-style:{% if block.settings.heading_italic %}italic{% else %}normal{% endif %}!important;text-decoration:{% if block.settings.heading_underline %}underline{% else %}none{% endif %}!important">{{ block.settings.heading | escape }}</summary><div class="rte maison-detail-content" style="--maison-text-size:{{ block.settings.content_size | default: 14 }}px;--maison-text-color:{{ block.settings.content_color | default: section.settings.maison_panel_text }};--maison-text-font:{{ block.settings.content_font | default: 'Arial, sans-serif' }};--maison-text-weight:{{ block.settings.content_weight | default: '400' }};--maison-text-style:{% if block.settings.content_italic %}italic{% else %}normal{% endif %};--maison-text-decoration:{% if block.settings.content_underline %}underline{% else %}none{% endif %};font-size:{{ block.settings.content_size | default: 14 }}px!important;color:{{ block.settings.content_color | default: section.settings.maison_panel_text }}!important;font-family:{{ block.settings.content_font | default: "Arial, sans-serif" }}!important;font-weight:{{ block.settings.content_weight | default: "400" }}!important;font-style:{% if block.settings.content_italic %}italic{% else %}normal{% endif %}!important;text-decoration:{% if block.settings.content_underline %}underline{% else %}none{% endif %}!important;line-height:1.65">{{ block.settings.content }}</div></details>{% endif %}
           {% when 'share' %}
             {% render 'product-share', product: product, block: block, section_id: section.id %}
           {% when 'custom_liquid' %}{{ block.settings.custom_liquid }}
@@ -229,6 +282,70 @@
       "id": "experience_thumbnails",
       "label": "t:premium.thumbnails",
       "default": true
+    },
+    {
+      "type": "header",
+      "content": "Maison D'or — painel de compra"
+    },
+    {
+      "type": "color",
+      "id": "maison_panel_bg",
+      "label": "Fundo do painel",
+      "default": "#090909"
+    },
+    {
+      "type": "color",
+      "id": "maison_border_color",
+      "label": "Borda do painel",
+      "default": "#B99A5B"
+    },
+    {
+      "type": "color",
+      "id": "maison_panel_text",
+      "label": "Texto do painel",
+      "default": "#F7F3E9"
+    },
+    {
+      "type": "color",
+      "id": "maison_gold",
+      "label": "Borda promoção",
+      "default": "#D7B56D"
+    },
+    {
+      "type": "color",
+      "id": "maison_accent",
+      "label": "Cor do botão",
+      "default": "#A71922"
+    },
+    {
+      "type": "range",
+      "id": "maison_border_width",
+      "label": "Espessura da borda",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "maison_radius",
+      "label": "Arredondamento do painel",
+      "min": 0,
+      "max": 36,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "maison_padding",
+      "label": "Espaçamento interno",
+      "min": 12,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 28
     }
   ],
   "blocks": [
@@ -243,12 +360,524 @@
     {
       "type": "title",
       "name": "t:editor.text.title_7e8cd2",
-      "limit": 1
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "title_size",
+          "label": "Tamanho",
+          "min": 16,
+          "max": 56,
+          "step": 1,
+          "unit": "px",
+          "default": 34
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Cor",
+          "default": "#F7F3E9"
+        },
+        {
+          "type": "select",
+          "id": "title_font",
+          "label": "Fonte",
+          "default": "Georgia, serif",
+          "options": [
+            {
+              "value": "'Playfair Display', serif",
+              "label": "Playfair Display"
+            },
+            {
+              "value": "'Cormorant Garamond', serif",
+              "label": "Cormorant Garamond"
+            },
+            {
+              "value": "'Cinzel', serif",
+              "label": "Cinzel"
+            },
+            {
+              "value": "'Libre Baskerville', serif",
+              "label": "Libre Baskerville"
+            },
+            {
+              "value": "'Lora', serif",
+              "label": "Lora"
+            },
+            {
+              "value": "'DM Serif Display', serif",
+              "label": "DM Serif Display"
+            },
+            {
+              "value": "'Montserrat', sans-serif",
+              "label": "Montserrat"
+            },
+            {
+              "value": "'Lato', sans-serif",
+              "label": "Lato"
+            },
+            {
+              "value": "'Poppins', sans-serif",
+              "label": "Poppins"
+            },
+            {
+              "value": "'Inter', sans-serif",
+              "label": "Inter"
+            },
+            {
+              "value": "'Raleway', sans-serif",
+              "label": "Raleway"
+            },
+            {
+              "value": "'Manrope', sans-serif",
+              "label": "Manrope"
+            },
+            {
+              "value": "'Archivo', sans-serif",
+              "label": "Archivo"
+            },
+            {
+              "value": "'Bodoni Moda', serif",
+              "label": "Bodoni Moda"
+            },
+            {
+              "value": "'Prata', serif",
+              "label": "Prata"
+            },
+            {
+              "value": "'Marcellus', serif",
+              "label": "Marcellus"
+            },
+            {
+              "value": "'GFS Didot', serif",
+              "label": "GFS Didot"
+            },
+            {
+              "value": "'EB Garamond', serif",
+              "label": "EB Garamond"
+            },
+            {
+              "value": "'Merriweather', serif",
+              "label": "Merriweather"
+            },
+            {
+              "value": "'Crimson Pro', serif",
+              "label": "Crimson Pro"
+            },
+            {
+              "value": "Georgia, serif",
+              "label": "Georgia — sistema"
+            },
+            {
+              "value": "Arial, sans-serif",
+              "label": "Arial — sistema"
+            },
+            {
+              "value": "Verdana, sans-serif",
+              "label": "Verdana — sistema"
+            },
+            {
+              "value": "Times New Roman, serif",
+              "label": "Times New Roman — sistema"
+            },
+            {
+              "value": "Trebuchet MS, sans-serif",
+              "label": "Trebuchet MS — sistema"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "title_weight",
+          "label": "Peso da fonte",
+          "default": "400",
+          "options": [
+            {
+              "value": "400",
+              "label": "Normal (400)"
+            },
+            {
+              "value": "500",
+              "label": "Medium (500)"
+            },
+            {
+              "value": "600",
+              "label": "Semibold (600)"
+            },
+            {
+              "value": "700",
+              "label": "Bold (700)"
+            },
+            {
+              "value": "800",
+              "label": "ExtraBold (800)"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "title_italic",
+          "label": "Itálico",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "title_underline",
+          "label": "Sublinhado",
+          "default": false
+        }
+      ]
     },
     {
       "type": "price",
       "name": "t:editor.text.price_93c91c",
-      "limit": 1
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "price_size",
+          "label": "Tamanho",
+          "min": 14,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 30
+        },
+        {
+          "type": "color",
+          "id": "price_color",
+          "label": "Cor",
+          "default": "#D7B56D"
+        },
+        {
+          "type": "select",
+          "id": "price_font",
+          "label": "Fonte",
+          "default": "Georgia, serif",
+          "options": [
+            {
+              "value": "'Playfair Display', serif",
+              "label": "Playfair Display"
+            },
+            {
+              "value": "'Cormorant Garamond', serif",
+              "label": "Cormorant Garamond"
+            },
+            {
+              "value": "'Cinzel', serif",
+              "label": "Cinzel"
+            },
+            {
+              "value": "'Libre Baskerville', serif",
+              "label": "Libre Baskerville"
+            },
+            {
+              "value": "'Lora', serif",
+              "label": "Lora"
+            },
+            {
+              "value": "'DM Serif Display', serif",
+              "label": "DM Serif Display"
+            },
+            {
+              "value": "'Montserrat', sans-serif",
+              "label": "Montserrat"
+            },
+            {
+              "value": "'Lato', sans-serif",
+              "label": "Lato"
+            },
+            {
+              "value": "'Poppins', sans-serif",
+              "label": "Poppins"
+            },
+            {
+              "value": "'Inter', sans-serif",
+              "label": "Inter"
+            },
+            {
+              "value": "'Raleway', sans-serif",
+              "label": "Raleway"
+            },
+            {
+              "value": "'Manrope', sans-serif",
+              "label": "Manrope"
+            },
+            {
+              "value": "'Archivo', sans-serif",
+              "label": "Archivo"
+            },
+            {
+              "value": "'Bodoni Moda', serif",
+              "label": "Bodoni Moda"
+            },
+            {
+              "value": "'Prata', serif",
+              "label": "Prata"
+            },
+            {
+              "value": "'Marcellus', serif",
+              "label": "Marcellus"
+            },
+            {
+              "value": "'GFS Didot', serif",
+              "label": "GFS Didot"
+            },
+            {
+              "value": "'EB Garamond', serif",
+              "label": "EB Garamond"
+            },
+            {
+              "value": "'Merriweather', serif",
+              "label": "Merriweather"
+            },
+            {
+              "value": "'Crimson Pro', serif",
+              "label": "Crimson Pro"
+            },
+            {
+              "value": "Georgia, serif",
+              "label": "Georgia — sistema"
+            },
+            {
+              "value": "Arial, sans-serif",
+              "label": "Arial — sistema"
+            },
+            {
+              "value": "Verdana, sans-serif",
+              "label": "Verdana — sistema"
+            },
+            {
+              "value": "Times New Roman, serif",
+              "label": "Times New Roman — sistema"
+            },
+            {
+              "value": "Trebuchet MS, sans-serif",
+              "label": "Trebuchet MS — sistema"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "price_weight",
+          "label": "Peso da fonte",
+          "default": "400",
+          "options": [
+            {
+              "value": "400",
+              "label": "Normal (400)"
+            },
+            {
+              "value": "500",
+              "label": "Medium (500)"
+            },
+            {
+              "value": "600",
+              "label": "Semibold (600)"
+            },
+            {
+              "value": "700",
+              "label": "Bold (700)"
+            },
+            {
+              "value": "800",
+              "label": "ExtraBold (800)"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "price_italic",
+          "label": "Itálico",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "price_underline",
+          "label": "Sublinhado",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "price_prefix",
+          "label": "Texto antes do preço",
+          "default": "—"
+        },
+        {
+          "type": "text",
+          "id": "price_suffix",
+          "label": "Texto depois do preço",
+          "default": "—"
+        },
+        {
+          "type": "header",
+          "content": "Preço anterior / comparação"
+        },
+        {
+          "type": "range",
+          "id": "compare_size",
+          "label": "Tamanho do preço anterior",
+          "min": 10,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "color",
+          "id": "compare_color",
+          "label": "Cor do preço anterior",
+          "default": "#A9A39A"
+        },
+        {
+          "type": "select",
+          "id": "compare_font",
+          "label": "Fonte do preço anterior",
+          "default": "Arial, sans-serif",
+          "options": [
+            {
+              "value": "'Playfair Display', serif",
+              "label": "Playfair Display"
+            },
+            {
+              "value": "'Cormorant Garamond', serif",
+              "label": "Cormorant Garamond"
+            },
+            {
+              "value": "'Cinzel', serif",
+              "label": "Cinzel"
+            },
+            {
+              "value": "'Libre Baskerville', serif",
+              "label": "Libre Baskerville"
+            },
+            {
+              "value": "'Lora', serif",
+              "label": "Lora"
+            },
+            {
+              "value": "'DM Serif Display', serif",
+              "label": "DM Serif Display"
+            },
+            {
+              "value": "'Montserrat', sans-serif",
+              "label": "Montserrat"
+            },
+            {
+              "value": "'Lato', sans-serif",
+              "label": "Lato"
+            },
+            {
+              "value": "'Poppins', sans-serif",
+              "label": "Poppins"
+            },
+            {
+              "value": "'Inter', sans-serif",
+              "label": "Inter"
+            },
+            {
+              "value": "'Raleway', sans-serif",
+              "label": "Raleway"
+            },
+            {
+              "value": "'Manrope', sans-serif",
+              "label": "Manrope"
+            },
+            {
+              "value": "'Archivo', sans-serif",
+              "label": "Archivo"
+            },
+            {
+              "value": "'Bodoni Moda', serif",
+              "label": "Bodoni Moda"
+            },
+            {
+              "value": "'Prata', serif",
+              "label": "Prata"
+            },
+            {
+              "value": "'Marcellus', serif",
+              "label": "Marcellus"
+            },
+            {
+              "value": "'GFS Didot', serif",
+              "label": "GFS Didot"
+            },
+            {
+              "value": "'EB Garamond', serif",
+              "label": "EB Garamond"
+            },
+            {
+              "value": "'Merriweather', serif",
+              "label": "Merriweather"
+            },
+            {
+              "value": "'Crimson Pro', serif",
+              "label": "Crimson Pro"
+            },
+            {
+              "value": "Georgia, serif",
+              "label": "Georgia — sistema"
+            },
+            {
+              "value": "Arial, sans-serif",
+              "label": "Arial — sistema"
+            },
+            {
+              "value": "Verdana, sans-serif",
+              "label": "Verdana — sistema"
+            },
+            {
+              "value": "Times New Roman, serif",
+              "label": "Times New Roman — sistema"
+            },
+            {
+              "value": "Trebuchet MS, sans-serif",
+              "label": "Trebuchet MS — sistema"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "compare_weight",
+          "label": "Peso da fonte",
+          "default": "400",
+          "options": [
+            {
+              "value": "400",
+              "label": "Normal (400)"
+            },
+            {
+              "value": "500",
+              "label": "Medium (500)"
+            },
+            {
+              "value": "600",
+              "label": "Semibold (600)"
+            },
+            {
+              "value": "700",
+              "label": "Bold (700)"
+            },
+            {
+              "value": "800",
+              "label": "ExtraBold (800)"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "compare_italic",
+          "label": "Itálico no preço anterior",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "compare_strikethrough",
+          "label": "Risco sobre o preço antigo",
+          "default": true
+        }
+      ]
     },
     {
       "type": "inventory",
@@ -282,7 +911,105 @@
     {
       "type": "description",
       "name": "t:editor.text.description_526e00",
-      "limit": 1
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Tipografia da descrição"
+        },
+        {
+          "type": "range",
+          "id": "text_size",
+          "label": "Tamanho do texto",
+          "min": 10,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Cor do texto",
+          "default": "#F7F3E9"
+        },
+        {
+          "type": "select",
+          "id": "text_weight",
+          "label": "Peso do texto",
+          "default": "400",
+          "options": [
+            {
+              "value": "300",
+              "label": "Light"
+            },
+            {
+              "value": "400",
+              "label": "Normal"
+            },
+            {
+              "value": "500",
+              "label": "Medium"
+            },
+            {
+              "value": "600",
+              "label": "Semibold"
+            },
+            {
+              "value": "700",
+              "label": "Bold"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "text_font",
+          "label": "Fonte do texto",
+          "default": "Arial, sans-serif",
+          "options": [
+            {
+              "value": "Arial, sans-serif",
+              "label": "Arial"
+            },
+            {
+              "value": "'Georgia', serif",
+              "label": "Georgia"
+            },
+            {
+              "value": "'Times New Roman', serif",
+              "label": "Times New Roman"
+            },
+            {
+              "value": "'Montserrat', sans-serif",
+              "label": "Montserrat"
+            },
+            {
+              "value": "'Lato', sans-serif",
+              "label": "Lato"
+            },
+            {
+              "value": "'Inter', sans-serif",
+              "label": "Inter"
+            },
+            {
+              "value": "'Playfair Display', serif",
+              "label": "Playfair Display"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "text_italic",
+          "label": "Itálico",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "text_underline",
+          "label": "Sublinhado",
+          "default": false
+        }
+      ]
     },
     {
       "type": "pickup_availability",
@@ -322,6 +1049,194 @@
           "type": "richtext",
           "id": "content",
           "label": "t:editor.text.content_47bd29"
+        },
+        {
+          "type": "header",
+          "content": "Tipografia do título"
+        },
+        {
+          "type": "range",
+          "id": "heading_size",
+          "label": "Tamanho do título",
+          "min": 10,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "color",
+          "id": "heading_color",
+          "label": "Cor do título",
+          "default": "#F7F3E9"
+        },
+        {
+          "type": "select",
+          "id": "heading_weight",
+          "label": "Peso do título",
+          "default": "600",
+          "options": [
+            {
+              "value": "400",
+              "label": "Normal"
+            },
+            {
+              "value": "500",
+              "label": "Medium"
+            },
+            {
+              "value": "600",
+              "label": "Semibold"
+            },
+            {
+              "value": "700",
+              "label": "Bold"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "heading_font",
+          "label": "Fonte do título",
+          "default": "Arial, sans-serif",
+          "options": [
+            {
+              "value": "Arial, sans-serif",
+              "label": "Arial"
+            },
+            {
+              "value": "'Georgia', serif",
+              "label": "Georgia"
+            },
+            {
+              "value": "'Times New Roman', serif",
+              "label": "Times New Roman"
+            },
+            {
+              "value": "'Montserrat', sans-serif",
+              "label": "Montserrat"
+            },
+            {
+              "value": "'Lato', sans-serif",
+              "label": "Lato"
+            },
+            {
+              "value": "'Inter', sans-serif",
+              "label": "Inter"
+            },
+            {
+              "value": "'Playfair Display', serif",
+              "label": "Playfair Display"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "heading_italic",
+          "label": "Título em itálico",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "heading_underline",
+          "label": "Título sublinhado",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Tipografia do conteúdo"
+        },
+        {
+          "type": "range",
+          "id": "content_size",
+          "label": "Tamanho do conteúdo",
+          "min": 10,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 14
+        },
+        {
+          "type": "color",
+          "id": "content_color",
+          "label": "Cor do conteúdo",
+          "default": "#D5D0C5"
+        },
+        {
+          "type": "select",
+          "id": "content_weight",
+          "label": "Peso do conteúdo",
+          "default": "400",
+          "options": [
+            {
+              "value": "300",
+              "label": "Light"
+            },
+            {
+              "value": "400",
+              "label": "Normal"
+            },
+            {
+              "value": "500",
+              "label": "Medium"
+            },
+            {
+              "value": "600",
+              "label": "Semibold"
+            },
+            {
+              "value": "700",
+              "label": "Bold"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "content_font",
+          "label": "Fonte do conteúdo",
+          "default": "Arial, sans-serif",
+          "options": [
+            {
+              "value": "Arial, sans-serif",
+              "label": "Arial"
+            },
+            {
+              "value": "'Georgia', serif",
+              "label": "Georgia"
+            },
+            {
+              "value": "'Times New Roman', serif",
+              "label": "Times New Roman"
+            },
+            {
+              "value": "'Montserrat', sans-serif",
+              "label": "Montserrat"
+            },
+            {
+              "value": "'Lato', sans-serif",
+              "label": "Lato"
+            },
+            {
+              "value": "'Inter', sans-serif",
+              "label": "Inter"
+            },
+            {
+              "value": "'Playfair Display', serif",
+              "label": "Playfair Display"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "content_italic",
+          "label": "Conteúdo em itálico",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "content_underline",
+          "label": "Conteúdo sublinhado",
+          "default": false
         }
       ]
     },
@@ -436,9 +1351,1994 @@
           "type": "text",
           "id": "tier3_badge",
           "label": "t:volume_pricing.tier3_badge"
+        },
+        {
+          "type": "header",
+          "content": "Cores das caixas individuais"
+        },
+        {
+          "type": "color",
+          "id": "tier1_bg",
+          "label": "Fundo — Single item",
+          "default": "#141414"
+        },
+        {
+          "type": "color",
+          "id": "tier1_border",
+          "label": "Borda — Single item",
+          "default": "#66583D"
+        },
+        {
+          "type": "color",
+          "id": "tier2_bg",
+          "label": "Fundo — Pack of 2",
+          "default": "#141414"
+        },
+        {
+          "type": "color",
+          "id": "tier2_border",
+          "label": "Borda — Pack of 2",
+          "default": "#66583D"
+        },
+        {
+          "type": "color",
+          "id": "tier3_bg",
+          "label": "Fundo — Pack of 3",
+          "default": "#141414"
+        },
+        {
+          "type": "color",
+          "id": "tier3_border",
+          "label": "Borda — Pack of 3",
+          "default": "#66583D"
+        },
+        {
+          "type": "header",
+          "content": "Textos compartilhados dos cartões"
+        },
+        {
+          "type": "text",
+          "id": "card_subtext",
+          "label": "Texto auxiliar do primeiro cartão",
+          "default": "Standard pack"
+        },
+        {
+          "type": "text",
+          "id": "per_unit_text",
+          "label": "Texto de unidade (por exemplo: each)",
+          "default": "each"
+        },
+        {
+          "type": "text",
+          "id": "discount_text",
+          "label": "Texto de desconto (use {{ percent }} para o percentual)",
+          "default": "Save [percent]% at checkout"
+        },
+        {
+          "type": "header",
+          "content": "Tipografia — título e cabeçalho"
+        },
+        {
+          "type": "range",
+          "id": "vp_heading_size",
+          "label": "Tamanho do título",
+          "min": 10,
+          "max": 28,
+          "step": 1,
+          "unit": "px",
+          "default": 15
+        },
+        {
+          "type": "color",
+          "id": "vp_heading_color",
+          "label": "Cor do título",
+          "default": "#F7F3E9"
+        },
+        {
+          "type": "select",
+          "id": "vp_heading_font",
+          "label": "Fonte do título",
+          "default": "Arial, sans-serif",
+          "options": [
+            {
+              "value": "Arial, sans-serif",
+              "label": "Arial"
+            },
+            {
+              "value": "Georgia, serif",
+              "label": "Georgia"
+            },
+            {
+              "value": "'Playfair Display', serif",
+              "label": "Playfair Display"
+            },
+            {
+              "value": "'Montserrat', sans-serif",
+              "label": "Montserrat"
+            },
+            {
+              "value": "'Lato', sans-serif",
+              "label": "Lato"
+            },
+            {
+              "value": "'Inter', sans-serif",
+              "label": "Inter"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "vp_heading_weight",
+          "label": "Peso do título",
+          "default": "600",
+          "options": [
+            {
+              "value": "400",
+              "label": "Normal"
+            },
+            {
+              "value": "500",
+              "label": "Medium"
+            },
+            {
+              "value": "600",
+              "label": "Semibold"
+            },
+            {
+              "value": "700",
+              "label": "Bold"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Tipografia — nomes e preços dos cartões"
+        },
+        {
+          "type": "range",
+          "id": "vp_card_size",
+          "label": "Tamanho dos nomes e preços",
+          "min": 10,
+          "max": 28,
+          "step": 1,
+          "unit": "px",
+          "default": 14
+        },
+        {
+          "type": "color",
+          "id": "vp_card_color",
+          "label": "Cor dos nomes e preços",
+          "default": "#F7F3E9"
+        },
+        {
+          "type": "select",
+          "id": "vp_card_font",
+          "label": "Fonte dos nomes e preços",
+          "default": "Arial, sans-serif",
+          "options": [
+            {
+              "value": "Arial, sans-serif",
+              "label": "Arial"
+            },
+            {
+              "value": "Georgia, serif",
+              "label": "Georgia"
+            },
+            {
+              "value": "'Playfair Display', serif",
+              "label": "Playfair Display"
+            },
+            {
+              "value": "'Montserrat', sans-serif",
+              "label": "Montserrat"
+            },
+            {
+              "value": "'Lato', sans-serif",
+              "label": "Lato"
+            },
+            {
+              "value": "'Inter', sans-serif",
+              "label": "Inter"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "vp_card_weight",
+          "label": "Peso dos nomes e preços",
+          "default": "500",
+          "options": [
+            {
+              "value": "400",
+              "label": "Normal"
+            },
+            {
+              "value": "500",
+              "label": "Medium"
+            },
+            {
+              "value": "600",
+              "label": "Semibold"
+            },
+            {
+              "value": "700",
+              "label": "Bold"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Tipografia — textos auxiliares"
+        },
+        {
+          "type": "range",
+          "id": "vp_small_size",
+          "label": "Tamanho dos textos auxiliares",
+          "min": 9,
+          "max": 22,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "type": "color",
+          "id": "vp_small_color",
+          "label": "Cor dos textos auxiliares",
+          "default": "#B8AE9B"
+        },
+        {
+          "type": "select",
+          "id": "vp_small_font",
+          "label": "Fonte dos textos auxiliares",
+          "default": "Arial, sans-serif",
+          "options": [
+            {
+              "value": "Arial, sans-serif",
+              "label": "Arial"
+            },
+            {
+              "value": "Georgia, serif",
+              "label": "Georgia"
+            },
+            {
+              "value": "'Playfair Display', serif",
+              "label": "Playfair Display"
+            },
+            {
+              "value": "'Montserrat', sans-serif",
+              "label": "Montserrat"
+            },
+            {
+              "value": "'Lato', sans-serif",
+              "label": "Lato"
+            },
+            {
+              "value": "'Inter', sans-serif",
+              "label": "Inter"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "vp_small_weight",
+          "label": "Peso dos textos auxiliares",
+          "default": "400",
+          "options": [
+            {
+              "value": "400",
+              "label": "Normal"
+            },
+            {
+              "value": "500",
+              "label": "Medium"
+            },
+            {
+              "value": "600",
+              "label": "Semibold"
+            },
+            {
+              "value": "700",
+              "label": "Bold"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "vp_italic",
+          "label": "Aplicar itálico aos textos dos cartões",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "vp_underline",
+          "label": "Aplicar sublinhado aos textos dos cartões",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "short_description",
+      "name": "Descrição curta",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "metafield_hint",
+          "label": "Metafield utilizado",
+          "default": "custom.short_description"
+        }
+      ]
+    },
+    {
+      "type": "reviews",
+      "name": "Avaliações",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Nota (fallback)",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "default": 0
+        },
+        {
+          "type": "number",
+          "id": "rating_count",
+          "label": "Quantidade (fallback)",
+          "default": 0
+        },
+        {
+          "type": "text",
+          "id": "rating_label",
+          "label": "Texto complementar",
+          "default": "Customer reviews"
+        },
+        {
+          "type": "header",
+          "content": "Estilo do texto das avaliações"
+        },
+        {
+          "type": "range",
+          "id": "review_size",
+          "label": "Tamanho",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 13
+        },
+        {
+          "type": "color",
+          "id": "review_color",
+          "label": "Cor",
+          "default": "#D6C9A8"
+        },
+        {
+          "type": "select",
+          "id": "review_font",
+          "label": "Fonte",
+          "default": "Georgia, serif",
+          "options": [
+            {
+              "value": "'Playfair Display', serif",
+              "label": "Playfair Display"
+            },
+            {
+              "value": "'Cormorant Garamond', serif",
+              "label": "Cormorant Garamond"
+            },
+            {
+              "value": "'Cinzel', serif",
+              "label": "Cinzel"
+            },
+            {
+              "value": "'Libre Baskerville', serif",
+              "label": "Libre Baskerville"
+            },
+            {
+              "value": "'Lora', serif",
+              "label": "Lora"
+            },
+            {
+              "value": "'DM Serif Display', serif",
+              "label": "DM Serif Display"
+            },
+            {
+              "value": "'Montserrat', sans-serif",
+              "label": "Montserrat"
+            },
+            {
+              "value": "'Lato', sans-serif",
+              "label": "Lato"
+            },
+            {
+              "value": "'Poppins', sans-serif",
+              "label": "Poppins"
+            },
+            {
+              "value": "'Inter', sans-serif",
+              "label": "Inter"
+            },
+            {
+              "value": "'Raleway', sans-serif",
+              "label": "Raleway"
+            },
+            {
+              "value": "'Manrope', sans-serif",
+              "label": "Manrope"
+            },
+            {
+              "value": "'Archivo', sans-serif",
+              "label": "Archivo"
+            },
+            {
+              "value": "'Bodoni Moda', serif",
+              "label": "Bodoni Moda"
+            },
+            {
+              "value": "'Prata', serif",
+              "label": "Prata"
+            },
+            {
+              "value": "'Marcellus', serif",
+              "label": "Marcellus"
+            },
+            {
+              "value": "'GFS Didot', serif",
+              "label": "GFS Didot"
+            },
+            {
+              "value": "'EB Garamond', serif",
+              "label": "EB Garamond"
+            },
+            {
+              "value": "'Merriweather', serif",
+              "label": "Merriweather"
+            },
+            {
+              "value": "'Crimson Pro', serif",
+              "label": "Crimson Pro"
+            },
+            {
+              "value": "Georgia, serif",
+              "label": "Georgia — sistema"
+            },
+            {
+              "value": "Arial, sans-serif",
+              "label": "Arial — sistema"
+            },
+            {
+              "value": "Verdana, sans-serif",
+              "label": "Verdana — sistema"
+            },
+            {
+              "value": "Times New Roman, serif",
+              "label": "Times New Roman — sistema"
+            },
+            {
+              "value": "Trebuchet MS, sans-serif",
+              "label": "Trebuchet MS — sistema"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "review_weight",
+          "label": "Peso",
+          "default": "400",
+          "options": [
+            {
+              "value": "400",
+              "label": "Normal (400)"
+            },
+            {
+              "value": "500",
+              "label": "Medium (500)"
+            },
+            {
+              "value": "600",
+              "label": "Semibold (600)"
+            },
+            {
+              "value": "700",
+              "label": "Bold (700)"
+            },
+            {
+              "value": "800",
+              "label": "ExtraBold (800)"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "review_italic",
+          "label": "Itálico",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "review_underline",
+          "label": "Sublinhado",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "stars_color",
+          "label": "Cor das estrelas",
+          "default": "#D7B56D"
+        },
+        {
+          "type": "range",
+          "id": "stars_size",
+          "label": "Tamanho das estrelas",
+          "min": 8,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "default": 14
+        }
+      ]
+    },
+    {
+      "type": "promo_bar",
+      "name": "Faixa promocional",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Chamada",
+          "default": "SPECIAL OFFER"
+        },
+        {
+          "type": "text",
+          "id": "message",
+          "label": "Mensagem",
+          "default": "Limited-time offer"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_countdown",
+          "label": "Exibir contagem regressiva",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "countdown_end",
+          "label": "Data/hora final (ISO)",
+          "default": "2030-01-01T00:00:00"
+        },
+        {
+          "type": "text",
+          "id": "countdown_text",
+          "label": "Texto do contador",
+          "default": "Offer ends in"
+        },
+        {
+          "type": "header",
+          "content": "Estilo da chamada"
+        },
+        {
+          "type": "range",
+          "id": "eyebrow_style_size",
+          "label": "Tamanho",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 10
+        },
+        {
+          "type": "color",
+          "id": "eyebrow_style_color",
+          "label": "Cor",
+          "default": "#D7B56D"
+        },
+        {
+          "type": "select",
+          "id": "eyebrow_style_font",
+          "label": "Fonte",
+          "default": "Georgia, serif",
+          "options": [
+            {
+              "value": "'Playfair Display', serif",
+              "label": "Playfair Display"
+            },
+            {
+              "value": "'Cormorant Garamond', serif",
+              "label": "Cormorant Garamond"
+            },
+            {
+              "value": "'Cinzel', serif",
+              "label": "Cinzel"
+            },
+            {
+              "value": "'Libre Baskerville', serif",
+              "label": "Libre Baskerville"
+            },
+            {
+              "value": "'Lora', serif",
+              "label": "Lora"
+            },
+            {
+              "value": "'DM Serif Display', serif",
+              "label": "DM Serif Display"
+            },
+            {
+              "value": "'Montserrat', sans-serif",
+              "label": "Montserrat"
+            },
+            {
+              "value": "'Lato', sans-serif",
+              "label": "Lato"
+            },
+            {
+              "value": "'Poppins', sans-serif",
+              "label": "Poppins"
+            },
+            {
+              "value": "'Inter', sans-serif",
+              "label": "Inter"
+            },
+            {
+              "value": "'Raleway', sans-serif",
+              "label": "Raleway"
+            },
+            {
+              "value": "'Manrope', sans-serif",
+              "label": "Manrope"
+            },
+            {
+              "value": "'Archivo', sans-serif",
+              "label": "Archivo"
+            },
+            {
+              "value": "'Bodoni Moda', serif",
+              "label": "Bodoni Moda"
+            },
+            {
+              "value": "'Prata', serif",
+              "label": "Prata"
+            },
+            {
+              "value": "'Marcellus', serif",
+              "label": "Marcellus"
+            },
+            {
+              "value": "'GFS Didot', serif",
+              "label": "GFS Didot"
+            },
+            {
+              "value": "'EB Garamond', serif",
+              "label": "EB Garamond"
+            },
+            {
+              "value": "'Merriweather', serif",
+              "label": "Merriweather"
+            },
+            {
+              "value": "'Crimson Pro', serif",
+              "label": "Crimson Pro"
+            },
+            {
+              "value": "Georgia, serif",
+              "label": "Georgia — sistema"
+            },
+            {
+              "value": "Arial, sans-serif",
+              "label": "Arial — sistema"
+            },
+            {
+              "value": "Verdana, sans-serif",
+              "label": "Verdana — sistema"
+            },
+            {
+              "value": "Times New Roman, serif",
+              "label": "Times New Roman — sistema"
+            },
+            {
+              "value": "Trebuchet MS, sans-serif",
+              "label": "Trebuchet MS — sistema"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "eyebrow_style_weight",
+          "label": "Peso",
+          "default": "500",
+          "options": [
+            {
+              "value": "400",
+              "label": "Normal (400)"
+            },
+            {
+              "value": "500",
+              "label": "Medium (500)"
+            },
+            {
+              "value": "600",
+              "label": "Semibold (600)"
+            },
+            {
+              "value": "700",
+              "label": "Bold (700)"
+            },
+            {
+              "value": "800",
+              "label": "ExtraBold (800)"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "eyebrow_style_italic",
+          "label": "Itálico",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "eyebrow_style_underline",
+          "label": "Sublinhado",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Estilo da mensagem"
+        },
+        {
+          "type": "range",
+          "id": "message_style_size",
+          "label": "Tamanho",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 14
+        },
+        {
+          "type": "color",
+          "id": "message_style_color",
+          "label": "Cor",
+          "default": "#F4E5BF"
+        },
+        {
+          "type": "select",
+          "id": "message_style_font",
+          "label": "Fonte",
+          "default": "Georgia, serif",
+          "options": [
+            {
+              "value": "'Playfair Display', serif",
+              "label": "Playfair Display"
+            },
+            {
+              "value": "'Cormorant Garamond', serif",
+              "label": "Cormorant Garamond"
+            },
+            {
+              "value": "'Cinzel', serif",
+              "label": "Cinzel"
+            },
+            {
+              "value": "'Libre Baskerville', serif",
+              "label": "Libre Baskerville"
+            },
+            {
+              "value": "'Lora', serif",
+              "label": "Lora"
+            },
+            {
+              "value": "'DM Serif Display', serif",
+              "label": "DM Serif Display"
+            },
+            {
+              "value": "'Montserrat', sans-serif",
+              "label": "Montserrat"
+            },
+            {
+              "value": "'Lato', sans-serif",
+              "label": "Lato"
+            },
+            {
+              "value": "'Poppins', sans-serif",
+              "label": "Poppins"
+            },
+            {
+              "value": "'Inter', sans-serif",
+              "label": "Inter"
+            },
+            {
+              "value": "'Raleway', sans-serif",
+              "label": "Raleway"
+            },
+            {
+              "value": "'Manrope', sans-serif",
+              "label": "Manrope"
+            },
+            {
+              "value": "'Archivo', sans-serif",
+              "label": "Archivo"
+            },
+            {
+              "value": "'Bodoni Moda', serif",
+              "label": "Bodoni Moda"
+            },
+            {
+              "value": "'Prata', serif",
+              "label": "Prata"
+            },
+            {
+              "value": "'Marcellus', serif",
+              "label": "Marcellus"
+            },
+            {
+              "value": "'GFS Didot', serif",
+              "label": "GFS Didot"
+            },
+            {
+              "value": "'EB Garamond', serif",
+              "label": "EB Garamond"
+            },
+            {
+              "value": "'Merriweather', serif",
+              "label": "Merriweather"
+            },
+            {
+              "value": "'Crimson Pro', serif",
+              "label": "Crimson Pro"
+            },
+            {
+              "value": "Georgia, serif",
+              "label": "Georgia — sistema"
+            },
+            {
+              "value": "Arial, sans-serif",
+              "label": "Arial — sistema"
+            },
+            {
+              "value": "Verdana, sans-serif",
+              "label": "Verdana — sistema"
+            },
+            {
+              "value": "Times New Roman, serif",
+              "label": "Times New Roman — sistema"
+            },
+            {
+              "value": "Trebuchet MS, sans-serif",
+              "label": "Trebuchet MS — sistema"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "message_style_weight",
+          "label": "Peso",
+          "default": "700",
+          "options": [
+            {
+              "value": "400",
+              "label": "Normal (400)"
+            },
+            {
+              "value": "500",
+              "label": "Medium (500)"
+            },
+            {
+              "value": "600",
+              "label": "Semibold (600)"
+            },
+            {
+              "value": "700",
+              "label": "Bold (700)"
+            },
+            {
+              "value": "800",
+              "label": "ExtraBold (800)"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "message_style_italic",
+          "label": "Itálico",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "message_style_underline",
+          "label": "Sublinhado",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "promo_bg",
+          "label": "Fundo da faixa",
+          "default": "#19140D"
+        },
+        {
+          "type": "color",
+          "id": "promo_border",
+          "label": "Borda da faixa",
+          "default": "#A98949"
+        },
+        {
+          "type": "range",
+          "id": "promo_border_width",
+          "label": "Espessura da borda",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "unit": "px",
+          "default": 1
+        }
+      ]
+    },
+    {
+      "type": "trust_notes",
+      "name": "Avisos de confiança",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Frases ao lado do preço"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_shipping",
+          "label": "Exibir frase 1",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "shipping_text",
+          "label": "Texto da frase 1",
+          "default": "Free shipping"
+        },
+        {
+          "type": "text",
+          "id": "shipping_icon",
+          "label": "Ícone (emoji ou caractere)",
+          "default": "✓"
+        },
+        {
+          "type": "textarea",
+          "id": "shipping_svg",
+          "label": "SVG personalizado (opcional)"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_taxes",
+          "label": "Exibir frase 2",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "taxes_text",
+          "label": "Texto da frase 2",
+          "default": "Taxes included"
+        },
+        {
+          "type": "text",
+          "id": "taxes_icon",
+          "label": "Ícone (emoji ou caractere)",
+          "default": "✓"
+        },
+        {
+          "type": "textarea",
+          "id": "taxes_svg",
+          "label": "SVG personalizado (opcional)"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_payment",
+          "label": "Exibir frase 3",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "payment_text",
+          "label": "Texto da frase 3",
+          "default": "Secure payment options"
+        },
+        {
+          "type": "text",
+          "id": "payment_icon",
+          "label": "Ícone (emoji ou caractere)",
+          "default": "✓"
+        },
+        {
+          "type": "textarea",
+          "id": "payment_svg",
+          "label": "SVG personalizado (opcional)"
+        },
+        {
+          "type": "header",
+          "content": "Aparência das frases"
+        },
+        {
+          "type": "range",
+          "id": "trust_font_size",
+          "label": "Tamanho do texto",
+          "min": 8,
+          "max": 22,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "type": "color",
+          "id": "trust_text_color",
+          "label": "Cor do texto",
+          "default": "#F7F3E9"
+        },
+        {
+          "type": "color",
+          "id": "trust_icon_color",
+          "label": "Cor do ícone",
+          "default": "#B99A5B"
+        },
+        {
+          "type": "select",
+          "id": "trust_font",
+          "label": "Fonte",
+          "default": "Arial, sans-serif",
+          "options": [
+            {
+              "value": "'Playfair Display', serif",
+              "label": "Playfair Display"
+            },
+            {
+              "value": "'Cormorant Garamond', serif",
+              "label": "Cormorant Garamond"
+            },
+            {
+              "value": "'Cinzel', serif",
+              "label": "Cinzel"
+            },
+            {
+              "value": "'Libre Baskerville', serif",
+              "label": "Libre Baskerville"
+            },
+            {
+              "value": "'Lora', serif",
+              "label": "Lora"
+            },
+            {
+              "value": "'DM Serif Display', serif",
+              "label": "DM Serif Display"
+            },
+            {
+              "value": "'Montserrat', sans-serif",
+              "label": "Montserrat"
+            },
+            {
+              "value": "'Lato', sans-serif",
+              "label": "Lato"
+            },
+            {
+              "value": "'Poppins', sans-serif",
+              "label": "Poppins"
+            },
+            {
+              "value": "'Inter', sans-serif",
+              "label": "Inter"
+            },
+            {
+              "value": "'Raleway', sans-serif",
+              "label": "Raleway"
+            },
+            {
+              "value": "'Manrope', sans-serif",
+              "label": "Manrope"
+            },
+            {
+              "value": "'Archivo', sans-serif",
+              "label": "Archivo"
+            },
+            {
+              "value": "'Bodoni Moda', serif",
+              "label": "Bodoni Moda"
+            },
+            {
+              "value": "'Prata', serif",
+              "label": "Prata"
+            },
+            {
+              "value": "'Marcellus', serif",
+              "label": "Marcellus"
+            },
+            {
+              "value": "'GFS Didot', serif",
+              "label": "GFS Didot"
+            },
+            {
+              "value": "'EB Garamond', serif",
+              "label": "EB Garamond"
+            },
+            {
+              "value": "'Merriweather', serif",
+              "label": "Merriweather"
+            },
+            {
+              "value": "'Crimson Pro', serif",
+              "label": "Crimson Pro"
+            },
+            {
+              "value": "Georgia, serif",
+              "label": "Georgia — sistema"
+            },
+            {
+              "value": "Arial, sans-serif",
+              "label": "Arial — sistema"
+            },
+            {
+              "value": "Verdana, sans-serif",
+              "label": "Verdana — sistema"
+            },
+            {
+              "value": "Times New Roman, serif",
+              "label": "Times New Roman — sistema"
+            },
+            {
+              "value": "Trebuchet MS, sans-serif",
+              "label": "Trebuchet MS — sistema"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "trust_weight",
+          "label": "Peso",
+          "default": "400",
+          "options": [
+            {
+              "value": "400",
+              "label": "Normal (400)"
+            },
+            {
+              "value": "500",
+              "label": "Medium (500)"
+            },
+            {
+              "value": "600",
+              "label": "Semibold (600)"
+            },
+            {
+              "value": "700",
+              "label": "Bold (700)"
+            },
+            {
+              "value": "800",
+              "label": "ExtraBold (800)"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "trust_italic",
+          "label": "Itálico",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "trust_underline",
+          "label": "Sublinhado",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "separator_color",
+          "label": "Cor do separador vertical",
+          "default": "#B99A5B"
+        },
+        {
+          "type": "range",
+          "id": "separator_width",
+          "label": "Espessura do separador",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "unit": "px",
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "separator_height",
+          "label": "Altura do separador",
+          "min": 20,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "default": 42
+        },
+        {
+          "type": "header",
+          "content": "shipping — aparência do texto"
+        },
+        {
+          "type": "range",
+          "id": "shipping_font_size",
+          "label": "Tamanho",
+          "min": 8,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "type": "color",
+          "id": "shipping_text_color",
+          "label": "Cor",
+          "default": "#F7F3E9"
+        },
+        {
+          "type": "select",
+          "id": "shipping_font",
+          "label": "Fonte",
+          "options": [
+            {
+              "value": "'Playfair Display', serif",
+              "label": "Playfair Display"
+            },
+            {
+              "value": "'Cormorant Garamond', serif",
+              "label": "Cormorant Garamond"
+            },
+            {
+              "value": "'Cinzel', serif",
+              "label": "Cinzel"
+            },
+            {
+              "value": "'Libre Baskerville', serif",
+              "label": "Libre Baskerville"
+            },
+            {
+              "value": "'Lora', serif",
+              "label": "Lora"
+            },
+            {
+              "value": "'DM Serif Display', serif",
+              "label": "DM Serif Display"
+            },
+            {
+              "value": "'Montserrat', sans-serif",
+              "label": "Montserrat"
+            },
+            {
+              "value": "'Lato', sans-serif",
+              "label": "Lato"
+            },
+            {
+              "value": "'Poppins', sans-serif",
+              "label": "Poppins"
+            },
+            {
+              "value": "'Inter', sans-serif",
+              "label": "Inter"
+            },
+            {
+              "value": "'Raleway', sans-serif",
+              "label": "Raleway"
+            },
+            {
+              "value": "'Manrope', sans-serif",
+              "label": "Manrope"
+            },
+            {
+              "value": "'Archivo', sans-serif",
+              "label": "Archivo"
+            },
+            {
+              "value": "'Bodoni Moda', serif",
+              "label": "Bodoni Moda"
+            },
+            {
+              "value": "'Prata', serif",
+              "label": "Prata"
+            },
+            {
+              "value": "'Marcellus', serif",
+              "label": "Marcellus"
+            },
+            {
+              "value": "'GFS Didot', serif",
+              "label": "GFS Didot"
+            },
+            {
+              "value": "'EB Garamond', serif",
+              "label": "EB Garamond"
+            },
+            {
+              "value": "'Merriweather', serif",
+              "label": "Merriweather"
+            },
+            {
+              "value": "'Crimson Pro', serif",
+              "label": "Crimson Pro"
+            },
+            {
+              "value": "Georgia, serif",
+              "label": "Georgia — sistema"
+            },
+            {
+              "value": "Arial, sans-serif",
+              "label": "Arial — sistema"
+            },
+            {
+              "value": "Verdana, sans-serif",
+              "label": "Verdana — sistema"
+            },
+            {
+              "value": "Times New Roman, serif",
+              "label": "Times New Roman — sistema"
+            },
+            {
+              "value": "Trebuchet MS, sans-serif",
+              "label": "Trebuchet MS — sistema"
+            }
+          ],
+          "default": "Arial, sans-serif"
+        },
+        {
+          "type": "select",
+          "id": "shipping_weight",
+          "label": "Peso",
+          "options": [
+            {
+              "value": "400",
+              "label": "Normal (400)"
+            },
+            {
+              "value": "500",
+              "label": "Medium (500)"
+            },
+            {
+              "value": "600",
+              "label": "Semibold (600)"
+            },
+            {
+              "value": "700",
+              "label": "Bold (700)"
+            },
+            {
+              "value": "800",
+              "label": "ExtraBold (800)"
+            }
+          ],
+          "default": "400"
+        },
+        {
+          "type": "checkbox",
+          "id": "shipping_italic",
+          "label": "Itálico",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "shipping_underline",
+          "label": "Sublinhado",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "taxes — aparência do texto"
+        },
+        {
+          "type": "range",
+          "id": "taxes_font_size",
+          "label": "Tamanho",
+          "min": 8,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "type": "color",
+          "id": "taxes_text_color",
+          "label": "Cor",
+          "default": "#F7F3E9"
+        },
+        {
+          "type": "select",
+          "id": "taxes_font",
+          "label": "Fonte",
+          "options": [
+            {
+              "value": "'Playfair Display', serif",
+              "label": "Playfair Display"
+            },
+            {
+              "value": "'Cormorant Garamond', serif",
+              "label": "Cormorant Garamond"
+            },
+            {
+              "value": "'Cinzel', serif",
+              "label": "Cinzel"
+            },
+            {
+              "value": "'Libre Baskerville', serif",
+              "label": "Libre Baskerville"
+            },
+            {
+              "value": "'Lora', serif",
+              "label": "Lora"
+            },
+            {
+              "value": "'DM Serif Display', serif",
+              "label": "DM Serif Display"
+            },
+            {
+              "value": "'Montserrat', sans-serif",
+              "label": "Montserrat"
+            },
+            {
+              "value": "'Lato', sans-serif",
+              "label": "Lato"
+            },
+            {
+              "value": "'Poppins', sans-serif",
+              "label": "Poppins"
+            },
+            {
+              "value": "'Inter', sans-serif",
+              "label": "Inter"
+            },
+            {
+              "value": "'Raleway', sans-serif",
+              "label": "Raleway"
+            },
+            {
+              "value": "'Manrope', sans-serif",
+              "label": "Manrope"
+            },
+            {
+              "value": "'Archivo', sans-serif",
+              "label": "Archivo"
+            },
+            {
+              "value": "'Bodoni Moda', serif",
+              "label": "Bodoni Moda"
+            },
+            {
+              "value": "'Prata', serif",
+              "label": "Prata"
+            },
+            {
+              "value": "'Marcellus', serif",
+              "label": "Marcellus"
+            },
+            {
+              "value": "'GFS Didot', serif",
+              "label": "GFS Didot"
+            },
+            {
+              "value": "'EB Garamond', serif",
+              "label": "EB Garamond"
+            },
+            {
+              "value": "'Merriweather', serif",
+              "label": "Merriweather"
+            },
+            {
+              "value": "'Crimson Pro', serif",
+              "label": "Crimson Pro"
+            },
+            {
+              "value": "Georgia, serif",
+              "label": "Georgia — sistema"
+            },
+            {
+              "value": "Arial, sans-serif",
+              "label": "Arial — sistema"
+            },
+            {
+              "value": "Verdana, sans-serif",
+              "label": "Verdana — sistema"
+            },
+            {
+              "value": "Times New Roman, serif",
+              "label": "Times New Roman — sistema"
+            },
+            {
+              "value": "Trebuchet MS, sans-serif",
+              "label": "Trebuchet MS — sistema"
+            }
+          ],
+          "default": "Arial, sans-serif"
+        },
+        {
+          "type": "select",
+          "id": "taxes_weight",
+          "label": "Peso",
+          "options": [
+            {
+              "value": "400",
+              "label": "Normal (400)"
+            },
+            {
+              "value": "500",
+              "label": "Medium (500)"
+            },
+            {
+              "value": "600",
+              "label": "Semibold (600)"
+            },
+            {
+              "value": "700",
+              "label": "Bold (700)"
+            },
+            {
+              "value": "800",
+              "label": "ExtraBold (800)"
+            }
+          ],
+          "default": "400"
+        },
+        {
+          "type": "checkbox",
+          "id": "taxes_italic",
+          "label": "Itálico",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "taxes_underline",
+          "label": "Sublinhado",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "payment — aparência do texto"
+        },
+        {
+          "type": "range",
+          "id": "payment_font_size",
+          "label": "Tamanho",
+          "min": 8,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "type": "color",
+          "id": "payment_text_color",
+          "label": "Cor",
+          "default": "#F7F3E9"
+        },
+        {
+          "type": "select",
+          "id": "payment_font",
+          "label": "Fonte",
+          "options": [
+            {
+              "value": "'Playfair Display', serif",
+              "label": "Playfair Display"
+            },
+            {
+              "value": "'Cormorant Garamond', serif",
+              "label": "Cormorant Garamond"
+            },
+            {
+              "value": "'Cinzel', serif",
+              "label": "Cinzel"
+            },
+            {
+              "value": "'Libre Baskerville', serif",
+              "label": "Libre Baskerville"
+            },
+            {
+              "value": "'Lora', serif",
+              "label": "Lora"
+            },
+            {
+              "value": "'DM Serif Display', serif",
+              "label": "DM Serif Display"
+            },
+            {
+              "value": "'Montserrat', sans-serif",
+              "label": "Montserrat"
+            },
+            {
+              "value": "'Lato', sans-serif",
+              "label": "Lato"
+            },
+            {
+              "value": "'Poppins', sans-serif",
+              "label": "Poppins"
+            },
+            {
+              "value": "'Inter', sans-serif",
+              "label": "Inter"
+            },
+            {
+              "value": "'Raleway', sans-serif",
+              "label": "Raleway"
+            },
+            {
+              "value": "'Manrope', sans-serif",
+              "label": "Manrope"
+            },
+            {
+              "value": "'Archivo', sans-serif",
+              "label": "Archivo"
+            },
+            {
+              "value": "'Bodoni Moda', serif",
+              "label": "Bodoni Moda"
+            },
+            {
+              "value": "'Prata', serif",
+              "label": "Prata"
+            },
+            {
+              "value": "'Marcellus', serif",
+              "label": "Marcellus"
+            },
+            {
+              "value": "'GFS Didot', serif",
+              "label": "GFS Didot"
+            },
+            {
+              "value": "'EB Garamond', serif",
+              "label": "EB Garamond"
+            },
+            {
+              "value": "'Merriweather', serif",
+              "label": "Merriweather"
+            },
+            {
+              "value": "'Crimson Pro', serif",
+              "label": "Crimson Pro"
+            },
+            {
+              "value": "Georgia, serif",
+              "label": "Georgia — sistema"
+            },
+            {
+              "value": "Arial, sans-serif",
+              "label": "Arial — sistema"
+            },
+            {
+              "value": "Verdana, sans-serif",
+              "label": "Verdana — sistema"
+            },
+            {
+              "value": "Times New Roman, serif",
+              "label": "Times New Roman — sistema"
+            },
+            {
+              "value": "Trebuchet MS, sans-serif",
+              "label": "Trebuchet MS — sistema"
+            }
+          ],
+          "default": "Arial, sans-serif"
+        },
+        {
+          "type": "select",
+          "id": "payment_weight",
+          "label": "Peso",
+          "options": [
+            {
+              "value": "400",
+              "label": "Normal (400)"
+            },
+            {
+              "value": "500",
+              "label": "Medium (500)"
+            },
+            {
+              "value": "600",
+              "label": "Semibold (600)"
+            },
+            {
+              "value": "700",
+              "label": "Bold (700)"
+            },
+            {
+              "value": "800",
+              "label": "ExtraBold (800)"
+            }
+          ],
+          "default": "400"
+        },
+        {
+          "type": "checkbox",
+          "id": "payment_italic",
+          "label": "Itálico",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "payment_underline",
+          "label": "Sublinhado",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "benefits",
+      "name": "Benefícios",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_first",
+          "label": "Exibir benefício 1",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "first_icon",
+          "label": "Ícone 1",
+          "default": "↺"
+        },
+        {
+          "type": "text",
+          "id": "first_title",
+          "label": "Título 1",
+          "default": "Easy returns"
+        },
+        {
+          "type": "text",
+          "id": "first_text",
+          "label": "Descrição 1",
+          "default": "Shop with confidence."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_second",
+          "label": "Exibir benefício 2",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "second_icon",
+          "label": "Ícone 2",
+          "default": "▤"
+        },
+        {
+          "type": "text",
+          "id": "second_title",
+          "label": "Título 2",
+          "default": "Secure checkout"
+        },
+        {
+          "type": "text",
+          "id": "second_text",
+          "label": "Descrição 2",
+          "default": "Choose a secure payment method."
+        },
+        {
+          "type": "header",
+          "content": "Tipografia dos títulos"
+        },
+        {
+          "type": "range",
+          "id": "benefit_title_size",
+          "label": "Tamanho dos títulos",
+          "min": 10,
+          "max": 28,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "color",
+          "id": "benefit_title_color",
+          "label": "Cor dos títulos",
+          "default": "#F2E7D0"
+        },
+        {
+          "type": "select",
+          "id": "benefit_title_weight",
+          "label": "Peso dos títulos",
+          "default": "600",
+          "options": [
+            {
+              "value": "400",
+              "label": "Normal"
+            },
+            {
+              "value": "500",
+              "label": "Medium"
+            },
+            {
+              "value": "600",
+              "label": "Semibold"
+            },
+            {
+              "value": "700",
+              "label": "Bold"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "benefit_title_font",
+          "label": "Fonte dos títulos",
+          "default": "Arial, sans-serif",
+          "options": [
+            {
+              "value": "Arial, sans-serif",
+              "label": "Arial"
+            },
+            {
+              "value": "'Georgia', serif",
+              "label": "Georgia"
+            },
+            {
+              "value": "'Montserrat', sans-serif",
+              "label": "Montserrat"
+            },
+            {
+              "value": "'Lato', sans-serif",
+              "label": "Lato"
+            },
+            {
+              "value": "'Inter', sans-serif",
+              "label": "Inter"
+            },
+            {
+              "value": "'Playfair Display', serif",
+              "label": "Playfair Display"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Tipografia das descrições"
+        },
+        {
+          "type": "range",
+          "id": "benefit_text_size",
+          "label": "Tamanho das descrições",
+          "min": 10,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 14
+        },
+        {
+          "type": "color",
+          "id": "benefit_text_color",
+          "label": "Cor das descrições",
+          "default": "#AAA294"
+        },
+        {
+          "type": "select",
+          "id": "benefit_text_weight",
+          "label": "Peso das descrições",
+          "default": "400",
+          "options": [
+            {
+              "value": "300",
+              "label": "Light"
+            },
+            {
+              "value": "400",
+              "label": "Normal"
+            },
+            {
+              "value": "500",
+              "label": "Medium"
+            },
+            {
+              "value": "600",
+              "label": "Semibold"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "benefit_text_font",
+          "label": "Fonte das descrições",
+          "default": "Arial, sans-serif",
+          "options": [
+            {
+              "value": "Arial, sans-serif",
+              "label": "Arial"
+            },
+            {
+              "value": "'Georgia', serif",
+              "label": "Georgia"
+            },
+            {
+              "value": "'Montserrat', sans-serif",
+              "label": "Montserrat"
+            },
+            {
+              "value": "'Lato', sans-serif",
+              "label": "Lato"
+            },
+            {
+              "value": "'Inter', sans-serif",
+              "label": "Inter"
+            },
+            {
+              "value": "'Playfair Display', serif",
+              "label": "Playfair Display"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "benefit_italic",
+          "label": "Descrições em itálico",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "benefit_underline",
+          "label": "Descrições sublinhadas",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "benefit_title_italic",
+          "label": "Títulos em itálico",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "benefit_title_underline",
+          "label": "Títulos sublinhados",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "divider",
+      "name": "Divisória",
+      "settings": [
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Cor",
+          "default": "#B99A5B"
+        },
+        {
+          "type": "range",
+          "id": "thickness",
+          "label": "Espessura",
+          "min": 1,
+          "max": 4,
+          "step": 1,
+          "unit": "px",
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "opacity",
+          "label": "Opacidade",
+          "min": 10,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 40
+        },
+        {
+          "type": "range",
+          "id": "spacing",
+          "label": "Espaçamento vertical",
+          "min": 0,
+          "max": 32,
+          "step": 2,
+          "unit": "px",
+          "default": 12
         }
       ]
     }
   ]
 }
 {% endschema %}
+
+
+
+
+
+

@@ -14,11 +14,152 @@
       "blocks": {
         "title": {
           "type": "title",
-          "settings": {}
+          "settings": {
+            "title_size": 40,
+            "title_color": "#000000",
+            "title_font": "'Cormorant Garamond', serif",
+            "title_weight": "600",
+            "title_italic": false,
+            "title_underline": false
+          }
+        },
+        "short_description": {
+          "type": "short_description",
+          "settings": {
+            "metafield_hint": "custom.short_description"
+          }
+        },
+        "reviews": {
+          "type": "reviews",
+          "settings": {
+            "rating": 4.7,
+            "rating_count": 39,
+            "rating_label": "Customer reviews",
+            "review_size": 13,
+            "review_color": "#7b766e",
+            "review_font": "'Montserrat', sans-serif",
+            "review_weight": "600",
+            "review_italic": false,
+            "review_underline": false,
+            "stars_color": "#d7b56d",
+            "stars_size": 18
+          }
+        },
+        "divider_7E9CH4": {
+          "type": "divider",
+          "settings": {
+            "color": "#b99a5b",
+            "thickness": 1,
+            "opacity": 40,
+            "spacing": 12
+          }
+        },
+        "divider_AgTphy": {
+          "type": "divider",
+          "settings": {
+            "color": "#b99a5b",
+            "thickness": 1,
+            "opacity": 40,
+            "spacing": 12
+          }
+        },
+        "promo": {
+          "type": "promo_bar",
+          "settings": {
+            "eyebrow": "BLACK ENCORE",
+            "message": "Exclusive offer — limited time",
+            "show_countdown": false,
+            "countdown_end": "2026-11-30T23:59:59",
+            "countdown_text": "",
+            "eyebrow_style_size": 14,
+            "eyebrow_style_color": "#ffffff",
+            "eyebrow_style_font": "'Poppins', sans-serif",
+            "eyebrow_style_weight": "600",
+            "eyebrow_style_italic": false,
+            "eyebrow_style_underline": false,
+            "message_style_size": 12,
+            "message_style_color": "#f2c86c",
+            "message_style_font": "'Montserrat', sans-serif",
+            "message_style_weight": "600",
+            "message_style_italic": false,
+            "message_style_underline": false,
+            "promo_bg": "#19140d",
+            "promo_border": "#a98949",
+            "promo_border_width": 1
+          }
+        },
+        "divider_fWWJiJ": {
+          "type": "divider",
+          "settings": {
+            "color": "#b99a5b",
+            "thickness": 1,
+            "opacity": 40,
+            "spacing": 12
+          }
         },
         "price": {
           "type": "price",
-          "settings": {}
+          "settings": {
+            "price_size": 36,
+            "price_color": "#000000",
+            "price_font": "'Manrope', sans-serif",
+            "price_weight": "700",
+            "price_italic": false,
+            "price_underline": false,
+            "price_prefix": "—",
+            "price_suffix": "—",
+            "compare_size": 20,
+            "compare_color": "#a9a39a",
+            "compare_font": "'Manrope', sans-serif",
+            "compare_weight": "600",
+            "compare_italic": false,
+            "compare_strikethrough": true
+          }
+        },
+        "trust": {
+          "type": "trust_notes",
+          "settings": {
+            "show_shipping": true,
+            "shipping_text": "Free shipping",
+            "shipping_icon": "",
+            "shipping_svg": "",
+            "show_taxes": true,
+            "taxes_text": "Texes included",
+            "taxes_icon": "",
+            "taxes_svg": "",
+            "show_payment": false,
+            "payment_text": "",
+            "payment_icon": "",
+            "payment_svg": "",
+            "trust_font_size": 12,
+            "trust_text_color": "#000000",
+            "trust_icon_color": "#b99a5b",
+            "trust_font": "'Montserrat', sans-serif",
+            "trust_weight": "600",
+            "trust_italic": false,
+            "trust_underline": false,
+            "separator_color": "#b99a5b",
+            "separator_width": 1,
+            "separator_height": 48,
+            "shipping_font_size": 12,
+            "shipping_text_color": "#000000",
+            "shipping_font": "'Montserrat', sans-serif",
+            "shipping_weight": "600",
+            "shipping_italic": false,
+            "shipping_underline": false,
+            "taxes_font_size": 12,
+            "taxes_text_color": "#000000",
+            "taxes_font": "'Montserrat', sans-serif",
+            "taxes_weight": "600",
+            "taxes_italic": false,
+            "taxes_underline": false,
+            "payment_font_size": 12,
+            "payment_text_color": "#f7f3e9",
+            "payment_font": "Arial, sans-serif",
+            "payment_weight": "400",
+            "payment_italic": false,
+            "payment_underline": false
+          }
         },
         "volume_pricing": {
           "type": "volume_pricing",
@@ -34,7 +175,30 @@
             "tier3_qty": 3,
             "tier3_label": "",
             "tier3_discount": 30,
-            "tier3_badge": ""
+            "tier3_badge": "",
+            "tier1_bg": "#ffffff",
+            "tier1_border": "#d7d3cc",
+            "tier2_bg": "#ffffff",
+            "tier2_border": "#d7d3cc",
+            "tier3_bg": "#ffffff",
+            "tier3_border": "#d7d3cc",
+            "card_subtext": "Standard pack",
+            "per_unit_text": "each",
+            "discount_text": "Save [percent]% at checkout",
+            "vp_heading_size": 15,
+            "vp_heading_color": "#000000",
+            "vp_heading_font": "Arial, sans-serif",
+            "vp_heading_weight": "600",
+            "vp_card_size": 16,
+            "vp_card_color": "#000000",
+            "vp_card_font": "'Montserrat', sans-serif",
+            "vp_card_weight": "500",
+            "vp_small_size": 12,
+            "vp_small_color": "#7b766e",
+            "vp_small_font": "'Montserrat', sans-serif",
+            "vp_small_weight": "400",
+            "vp_italic": false,
+            "vp_underline": false
           }
         },
         "buy": {
@@ -43,37 +207,133 @@
             "dynamic_checkout": true
           }
         },
+        "benefits": {
+          "type": "benefits",
+          "settings": {
+            "show_first": true,
+            "first_icon": "↺",
+            "first_title": "Easy returns",
+            "first_text": "Shop with confidence.",
+            "show_second": true,
+            "second_icon": "▤",
+            "second_title": "Flexible payments",
+            "second_text": "Choose a secure payment method.",
+            "benefit_title_size": 16,
+            "benefit_title_color": "#f2e7d0",
+            "benefit_title_weight": "600",
+            "benefit_title_font": "Arial, sans-serif",
+            "benefit_text_size": 14,
+            "benefit_text_color": "#aaa294",
+            "benefit_text_weight": "400",
+            "benefit_text_font": "Arial, sans-serif",
+            "benefit_italic": false,
+            "benefit_underline": false,
+            "benefit_title_italic": false,
+            "benefit_title_underline": false
+          }
+        },
+        "divider_k3tLXr": {
+          "type": "divider",
+          "settings": {
+            "color": "#b99a5b",
+            "thickness": 1,
+            "opacity": 40,
+            "spacing": 12
+          }
+        },
+        "divider_MVzKF8": {
+          "type": "divider",
+          "settings": {
+            "color": "#b99a5b",
+            "thickness": 1,
+            "opacity": 10,
+            "spacing": 12
+          }
+        },
         "description": {
           "type": "description",
-          "settings": {}
+          "settings": {
+            "text_size": 14,
+            "text_color": "#7b766e",
+            "text_weight": "300",
+            "text_font": "Arial, sans-serif",
+            "text_italic": false,
+            "text_underline": false
+          }
         },
         "usage": {
           "type": "accordion",
           "settings": {
             "heading": "Description",
-            "content": "<p>Aventus is bold and confident: the ultimate olfactive expression that has stood the test of time. The fragrance opens with fresh Calabrian bergamot harmonizing effortlessly with a signature pineapple accord for a bright and luminous introduction. As it evolves, smoky, leathery birch brings depth and structure, creating a composition that is both powerful and precisely balanced. A fragrance defined by clarity, confidence and enduring craft, Aventus leaves a refined yet assertive lasting impression.<br/></p><h2>Head Notes</h2><p>Calabrian Bergamot, Sicilian Lemon & Blackcurrant Leaf Accord</p><h2>Heart Notes</h2><p>Pineapple Accord, Pink Pepper & Jasmine Accord</p><h2>Base Notes</h2><p>Birch, Patchouli & Musk Accord</p>"
+            "content": "<p>Aventus is bold and confident: the ultimate olfactive expression that has stood the test of time. The fragrance opens with fresh Calabrian bergamot harmonizing effortlessly with a signature pineapple accord for a bright and luminous introduction. As it evolves, smoky, leathery birch brings depth and structure, creating a composition that is both powerful and precisely balanced. A fragrance defined by clarity, confidence and enduring craft, Aventus leaves a refined yet assertive lasting impression.<br/></p><h2>Head Notes</h2><p>Calabrian Bergamot, Sicilian Lemon & Blackcurrant Leaf Accord</p><h2>Heart Notes</h2><p>Pineapple Accord, Pink Pepper & Jasmine Accord</p><h2>Base Notes</h2><p>Birch, Patchouli & Musk Accord</p>",
+            "heading_size": 16,
+            "heading_color": "#7b766e",
+            "heading_weight": "600",
+            "heading_font": "Arial, sans-serif",
+            "heading_italic": false,
+            "heading_underline": false,
+            "content_size": 14,
+            "content_color": "#7b766e",
+            "content_weight": "400",
+            "content_font": "Arial, sans-serif",
+            "content_italic": false,
+            "content_underline": false
           }
         },
         "accordion_E9qx7P": {
           "type": "accordion",
           "settings": {
             "heading": "How to use",
-            "content": "<p>Apply Aventus to clean, dry skin, focusing on pulse points such as the wrists, neck, inner elbows and behind the ears for optimal diffusion. Use two to four sprays, or as desired, for a balanced and refined sillage.</p>"
+            "content": "<p>Apply Aventus to clean, dry skin, focusing on pulse points such as the wrists, neck, inner elbows and behind the ears for optimal diffusion. Use two to four sprays, or as desired, for a balanced and refined sillage.</p>",
+            "heading_size": 16,
+            "heading_color": "#7b766e",
+            "heading_weight": "600",
+            "heading_font": "Arial, sans-serif",
+            "heading_italic": false,
+            "heading_underline": false,
+            "content_size": 14,
+            "content_color": "#7b766e",
+            "content_weight": "400",
+            "content_font": "Arial, sans-serif",
+            "content_italic": false,
+            "content_underline": false
           }
         },
         "ingredients": {
           "type": "accordion",
           "settings": {
             "heading": "Ingredients",
-            "content": "<p>Alcool (Alcohol), Parfum (Fragrance), Limonene, Aqua (Water), Linalool, Citral, Citronellol.<br/><br/><em>The ingredients used in The House of Creed’s products are regularly updated. Before using any product, you are invited to read the list of ingredients on its packaging to ensure it is suitable for your personal use.Please note: The House of Creed is strongly committed to maintaining the stated origin of its ingredients. However, in using exceptional natural raw materials, availability can sometimes vary unpredictably, particularly due to climatic factors. To maintain the highest standards, sourcing may need to evolve temporarily while supply conditions stabilize.</em></p>"
+            "content": "<p>Alcool (Alcohol), Parfum (Fragrance), Limonene, Aqua (Water), Linalool, Citral, Citronellol.<br/><br/><em>The ingredients used in The House of Creed’s products are regularly updated. Before using any product, you are invited to read the list of ingredients on its packaging to ensure it is suitable for your personal use.Please note: The House of Creed is strongly committed to maintaining the stated origin of its ingredients. However, in using exceptional natural raw materials, availability can sometimes vary unpredictably, particularly due to climatic factors. To maintain the highest standards, sourcing may need to evolve temporarily while supply conditions stabilize.</em></p>",
+            "heading_size": 16,
+            "heading_color": "#7b766e",
+            "heading_weight": "600",
+            "heading_font": "Arial, sans-serif",
+            "heading_italic": false,
+            "heading_underline": false,
+            "content_size": 14,
+            "content_color": "#7b766e",
+            "content_weight": "400",
+            "content_font": "Arial, sans-serif",
+            "content_italic": false,
+            "content_underline": false
           }
         }
       },
       "block_order": [
         "title",
+        "short_description",
+        "reviews",
+        "divider_7E9CH4",
+        "divider_AgTphy",
+        "promo",
+        "divider_fWWJiJ",
         "price",
+        "trust",
         "volume_pricing",
         "buy",
+        "benefits",
+        "divider_k3tLXr",
+        "divider_MVzKF8",
         "description",
         "usage",
         "accordion_E9qx7P",
@@ -83,14 +343,22 @@
         "sticky_add_to_cart": true,
         "experience_motion": "fade",
         "experience_intensity": "expressive",
-        "experience_parallax": false,
-        "experience_width": "full",
+        "experience_parallax": true,
+        "experience_width": "inherit",
         "experience_spacing": true,
         "experience_top": 24,
         "experience_bottom": 24,
         "experience_sticky_info": true,
-        "experience_gallery": "carousel",
-        "experience_thumbnails": true
+        "experience_gallery": "grid",
+        "experience_thumbnails": false,
+        "maison_panel_bg": "#f3f0e9",
+        "maison_border_color": "#d7d3cc",
+        "maison_panel_text": "#f7f3e9",
+        "maison_gold": "#b99a5b",
+        "maison_accent": "#F84F2F",
+        "maison_border_width": 1,
+        "maison_radius": 6,
+        "maison_padding": 20
       }
     },
     "before_after": {

@@ -1,6 +1,6 @@
 {% assign measurement = unit_measurement | default: target.unit_price_measurement %}
 <div class="price">
-  {% if show_compare != false and target.compare_at_price > target.price %}<s><span class="visually-hidden">{{ 'product.regular_price' | t }} </span>{{ target.compare_at_price | money }}</s>{% endif %}
   <span>{% if show_from and target.price_varies %}{{ 'product.from' | t }} {% endif %}{{ target.price | money }}</span>
+  {% if show_compare != false and target.compare_at_price > target.price %}<span class="price__compare" style="font-size:{% if compare_size != blank %}{{ compare_size }}px{% else %}inherit{% endif %}!important;color:{{ compare_color | default: 'inherit' }}!important;font-family:{{ compare_font | default: 'inherit' }}!important;font-weight:{{ compare_weight | default: 'inherit' }}!important;font-style:{% if compare_italic %}italic{% else %}normal{% endif %}!important;text-decoration:{% if compare_strikethrough == false %}none{% else %}line-through{% endif %}!important"><span class="visually-hidden">{{ 'product.regular_price' | t }} </span>{{ target.compare_at_price | money }}</span>{% endif %}
   {% if measurement and target.unit_price != nil %}<small>{{ target.unit_price | money }} / {% if measurement.reference_value != 1 %}{{ measurement.reference_value }}{% endif %}{{ measurement.reference_unit }}</small>{% endif %}
 </div>

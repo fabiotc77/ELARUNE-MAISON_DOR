@@ -14,11 +14,33 @@
       "blocks": {
         "title": {
           "type": "title",
-          "settings": {}
+          "settings": {
+            "title_size": 34,
+            "title_color": "#f7f3e9",
+            "title_font": "Georgia, serif",
+            "title_weight": "400",
+            "title_italic": false,
+            "title_underline": false
+          }
         },
         "price": {
           "type": "price",
-          "settings": {}
+          "settings": {
+            "price_size": 30,
+            "price_color": "#d7b56d",
+            "price_font": "Georgia, serif",
+            "price_weight": "400",
+            "price_italic": false,
+            "price_underline": false,
+            "price_prefix": "—",
+            "price_suffix": "—",
+            "compare_size": 16,
+            "compare_color": "#a9a39a",
+            "compare_font": "Arial, sans-serif",
+            "compare_weight": "400",
+            "compare_italic": false,
+            "compare_strikethrough": true
+          }
         },
         "volume_pricing": {
           "type": "volume_pricing",
@@ -34,7 +56,30 @@
             "tier3_qty": 3,
             "tier3_label": "",
             "tier3_discount": 30,
-            "tier3_badge": ""
+            "tier3_badge": "",
+            "tier1_bg": "#141414",
+            "tier1_border": "#66583d",
+            "tier2_bg": "#141414",
+            "tier2_border": "#66583d",
+            "tier3_bg": "#141414",
+            "tier3_border": "#66583d",
+            "card_subtext": "Standard pack",
+            "per_unit_text": "each",
+            "discount_text": "Save [percent]% at checkout",
+            "vp_heading_size": 15,
+            "vp_heading_color": "#f7f3e9",
+            "vp_heading_font": "Arial, sans-serif",
+            "vp_heading_weight": "600",
+            "vp_card_size": 14,
+            "vp_card_color": "#f7f3e9",
+            "vp_card_font": "Arial, sans-serif",
+            "vp_card_weight": "500",
+            "vp_small_size": 12,
+            "vp_small_color": "#b8ae9b",
+            "vp_small_font": "Arial, sans-serif",
+            "vp_small_weight": "400",
+            "vp_italic": false,
+            "vp_underline": false
           }
         },
         "buy": {
@@ -45,20 +90,51 @@
         },
         "description": {
           "type": "description",
-          "settings": {}
+          "settings": {
+            "text_size": 16,
+            "text_color": "#f7f3e9",
+            "text_weight": "400",
+            "text_font": "Arial, sans-serif",
+            "text_italic": false,
+            "text_underline": false
+          }
         },
         "usage": {
           "type": "accordion",
           "settings": {
             "heading": "Description",
-            "content": "<p>1 Million Eau de Toilette is a fresh & spicy woody cologne for men by Rabanne. The original Eau de Toilette in the iconic gold bar bottle, built on a signature accord of blood mandarin, woody cinnamon and leathery amber.<br/><br/>It opens with a sparkling burst of blood mandarin, frosted grapefruit and icy mint. The heart pulses with woody cinnamon, warm rose and spicy facets. The base settles deep into leathery amber, smoky woody notes and Indian patchouli, bold, sensual and unmistakable.<br/><br/>A medium-to-strong intensity Eau de Toilette with excellent longevity, generally 6 to 8 hours on the skin, up to 10 hours on clothing. For maximum projection, apply 2 to 4 sprays to moisturized pulse points: wrists, neck, chest and behind the ears. Best suited for evenings, date nights, dinners and the fall-winter season, a confident, statement fragrance and a consistent compliment-getter.<br/><br/>1 Million Eau de Toilette was launched in 2008 by Rabanne, created by master perfumers Christophe Raynaud, Olivier Pescheux and Michel Girard. The iconic gold bar bottle, designed by Noe Duchaufour-Lawrance, has become one of the most recognisable in modern men's perfumery,<br/><br/>winner of Fragrance of the Decade for Men and Best New Prestige Fragrance for Men.</p>"
+            "content": "<p>1 Million Eau de Toilette is a fresh & spicy woody cologne for men by Rabanne. The original Eau de Toilette in the iconic gold bar bottle, built on a signature accord of blood mandarin, woody cinnamon and leathery amber.<br/><br/>It opens with a sparkling burst of blood mandarin, frosted grapefruit and icy mint. The heart pulses with woody cinnamon, warm rose and spicy facets. The base settles deep into leathery amber, smoky woody notes and Indian patchouli, bold, sensual and unmistakable.<br/><br/>A medium-to-strong intensity Eau de Toilette with excellent longevity, generally 6 to 8 hours on the skin, up to 10 hours on clothing. For maximum projection, apply 2 to 4 sprays to moisturized pulse points: wrists, neck, chest and behind the ears. Best suited for evenings, date nights, dinners and the fall-winter season, a confident, statement fragrance and a consistent compliment-getter.<br/><br/>1 Million Eau de Toilette was launched in 2008 by Rabanne, created by master perfumers Christophe Raynaud, Olivier Pescheux and Michel Girard. The iconic gold bar bottle, designed by Noe Duchaufour-Lawrance, has become one of the most recognisable in modern men's perfumery,<br/><br/>winner of Fragrance of the Decade for Men and Best New Prestige Fragrance for Men.</p>",
+            "heading_size": 16,
+            "heading_color": "#f7f3e9",
+            "heading_weight": "600",
+            "heading_font": "Arial, sans-serif",
+            "heading_italic": false,
+            "heading_underline": false,
+            "content_size": 14,
+            "content_color": "#d5d0c5",
+            "content_weight": "400",
+            "content_font": "Arial, sans-serif",
+            "content_italic": false,
+            "content_underline": false
           }
         },
         "ingredients": {
           "type": "accordion",
           "settings": {
             "heading": "Ingredients",
-            "content": "<p>alcohol denat., parfum (fragrance), aqua (water/eau), alpha-isomethyl ionone, alpha-terpinene, benzyl alcohol, beta-caryophyllene, cinnamal, cinnamomum zeylanicum bark oil, citral, citronellol, citrus aurantium bergamia (bergamot) peel oil, citrus aurantium peel oil, citrus limon peel oil, coumarin, eugenol, geraniol, geranyl acetate, hexamethylindanopyran, hydroxycitronellal, isoeugenol, limonene, linalool, linalyl acetate, mentha piperita (peppermint) oil, menthol, pinene, rose flower oil/extract, rose ketones, terpineol, terpinolene, tetramethyl acetyloctahydronaphthalenes, trimethylbenzenepropanol, vanillin.</p>"
+            "content": "<p>alcohol denat., parfum (fragrance), aqua (water/eau), alpha-isomethyl ionone, alpha-terpinene, benzyl alcohol, beta-caryophyllene, cinnamal, cinnamomum zeylanicum bark oil, citral, citronellol, citrus aurantium bergamia (bergamot) peel oil, citrus aurantium peel oil, citrus limon peel oil, coumarin, eugenol, geraniol, geranyl acetate, hexamethylindanopyran, hydroxycitronellal, isoeugenol, limonene, linalool, linalyl acetate, mentha piperita (peppermint) oil, menthol, pinene, rose flower oil/extract, rose ketones, terpineol, terpinolene, tetramethyl acetyloctahydronaphthalenes, trimethylbenzenepropanol, vanillin.</p>",
+            "heading_size": 16,
+            "heading_color": "#f7f3e9",
+            "heading_weight": "600",
+            "heading_font": "Arial, sans-serif",
+            "heading_italic": false,
+            "heading_underline": false,
+            "content_size": 14,
+            "content_color": "#d5d0c5",
+            "content_weight": "400",
+            "content_font": "Arial, sans-serif",
+            "content_italic": false,
+            "content_underline": false
           }
         }
       },
@@ -81,8 +157,16 @@
         "experience_top": 24,
         "experience_bottom": 24,
         "experience_sticky_info": true,
-        "experience_gallery": "carousel",
-        "experience_thumbnails": true
+        "experience_gallery": "editorial",
+        "experience_thumbnails": true,
+        "maison_panel_bg": "#090909",
+        "maison_border_color": "#b99a5b",
+        "maison_panel_text": "#f7f3e9",
+        "maison_gold": "#d7b56d",
+        "maison_accent": "#a71922",
+        "maison_border_width": 1,
+        "maison_radius": 16,
+        "maison_padding": 28
       }
     },
     "before_after": {
